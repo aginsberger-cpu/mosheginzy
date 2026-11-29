@@ -19,42 +19,44 @@
   // 27.10.2026: המרות משופרות - הטלפון מטופס החברותא (נשמר בדפדפן בשליחה) נשלח לגוגל מוצפן עם ההמרה, ונמחק
   try { var ecu = JSON.parse(localStorage.getItem('ec_user') || 'null'); if (ecu && ecu.p && Date.now() - ecu.t < 30 * 60 * 1000 && !/[?&]s=err/.test(location.search)) gtag('set', 'user_data', { phone_number: ecu.p }); localStorage.removeItem('ec_user'); } catch (e) {}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#09090b;color:#d4c9b0;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.box{background:#131210;border:1px solid rgba(201,168,76,0.3);padding:3.5rem;max-width:520px;width:90%;text-align:center;position:relative}
-.box::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,#c9a84c,transparent)}
-.mg{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#c9a84c,#e8c870);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.4rem;font-weight:700;color:#09090b;letter-spacing:0.05em;box-shadow:0 0 30px rgba(201,168,76,0.3)}
-h2{font-size:1.8rem;font-weight:400;color:#f0ece0;margin-bottom:0.8rem}
-h2 em{font-style:italic;color:#e8c870}
-p{font-size:0.95rem;color:#b0a898;line-height:1.9;margin-bottom:2rem;max-width:380px;margin-left:auto;margin-right:auto}
-p strong{color:#ccc4b0;font-weight:400}
-.divider{height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.2),transparent);margin:2rem 0}
-.netivot{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);padding:1.5rem;margin-bottom:2rem}
-.netivot p{font-size:0.88rem;color:#6a6558;line-height:1.8;margin-bottom:1rem}
-.netivot a{display:inline-block;background:linear-gradient(135deg,#c9a84c,#e8c870);color:#09090b;padding:0.7rem 1.8rem;font-size:0.8rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none}
-.back{display:inline-block;background:transparent;border:1px solid rgba(201,168,76,0.3);color:#c9a84c;padding:0.7rem 2rem;font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none}
-.gift{position:relative;margin:0 0 2rem;padding:1.9rem 1.5rem 1.7rem;border:1px solid rgba(201,168,76,0.45);background:linear-gradient(180deg,rgba(201,168,76,0.12),rgba(201,168,76,0.03))}
-.gift .tag{position:absolute;top:-0.75rem;left:50%;transform:translateX(-50%);background:#131210;padding:0 0.9rem;color:#e8c870;font-size:0.82rem;letter-spacing:0.06em;white-space:nowrap}
-.gift h3{font-size:1.35rem;font-weight:400;color:#f0ece0;margin-bottom:0.6rem}
-.gift h3 em{font-style:italic;color:#e8c870}
-.gift p{font-size:0.92rem;color:#b9b19f;line-height:1.85;margin-bottom:1.3rem}
-.gift ul{list-style:none;margin:0 auto 1.5rem;max-width:330px;text-align:right}
-.gift li{font-size:0.9rem;color:#d4c9b0;line-height:1.7;padding:0.25rem 0}
-.gift li span{color:#e8c870;margin-left:0.5rem}
-.gift a{display:inline-block;background:linear-gradient(135deg,#c9a84c,#e8c870);color:#09090b;padding:0.9rem 2.2rem;font-size:0.95rem;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(201,168,76,0.25)}
-.gift a{white-space:nowrap}@media(max-width:480px){.box{padding:2.4rem 1.2rem}.gift{padding:1.7rem 1rem 1.5rem;margin-left:-0.2rem;margin-right:-0.2rem}.gift a{padding:0.85rem 1.4rem;font-size:0.9rem}}
-.gift small{display:block;margin-top:0.9rem;font-size:0.78rem;color:#7d7766}
+:root{--gold:#D4AF5E;--gold2:#F3D27A;--ink:#EAF0F7;--mut:#A9B6C6}
+body{font-family:Heebo,Arial,sans-serif;color:var(--ink);background:radial-gradient(1100px 620px at 50% -180px,#1B3A5C 0%,#0E2034 45%,#081524 100%) fixed;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 0}
+.box{position:relative;width:min(520px,92%);text-align:center;padding:2.8rem 2.2rem 2.4rem;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.box::before{content:"";position:absolute;top:0;left:18%;right:18%;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.mg{width:84px;height:84px;border-radius:50%;margin:0 auto 1.4rem;display:grid;place-items:center;background:linear-gradient(135deg,#E9C86C,#C9A24A);box-shadow:0 10px 30px rgba(212,175,94,.35)}
+.mg svg{width:40px;height:40px;fill:none;stroke:#0E2034;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h2{font:700 2rem/1.25 'Frank Ruhl Libre',serif;color:#fff;margin-bottom:.7rem}
+h2 em{font-style:normal;color:var(--gold2)}
+.lead{font-size:1.02rem;color:var(--mut);line-height:1.8;max-width:390px;margin:0 auto}
+.lead strong{color:var(--ink);font-weight:600}
+.gift{position:relative;margin:2.2rem 0 1.6rem;padding:2rem 1.5rem 1.7rem;border-radius:20px;background:linear-gradient(180deg,rgba(212,175,94,.14),rgba(212,175,94,.04));border:1px solid rgba(212,175,94,.45)}
+.gift .tag{position:absolute;top:-.85rem;left:50%;transform:translateX(-50%);padding:.25rem 1rem;border-radius:999px;background:linear-gradient(135deg,#E9C86C,#C9A24A);color:#0E2034;font-size:.82rem;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.gift h3{font:700 1.45rem/1.3 'Frank Ruhl Libre',serif;color:#fff;margin-bottom:.6rem}
+.gift h3 em{font-style:normal;color:var(--gold2)}
+.gift p{font-size:.96rem;color:var(--mut);line-height:1.8;margin-bottom:1.2rem}
+.gift p strong{color:var(--ink);font-weight:600}
+.gift ul{list-style:none;margin:0 auto 1.5rem;max-width:340px;text-align:right}
+.gift li{font-size:.95rem;color:var(--ink);line-height:1.6;padding:.32rem 0;display:flex;gap:.6rem;align-items:flex-start}
+.gift li span{color:var(--gold2);flex:none}
+.cta{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;padding:.95rem 2.2rem;border-radius:999px;background:linear-gradient(135deg,#E9C86C,#C9A24A);color:#0E2034;font-weight:700;font-size:1.02rem;text-decoration:none;box-shadow:0 10px 26px rgba(212,175,94,.32);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.gift small{display:block;margin-top:.85rem;font-size:.82rem;color:#8193A8}
+.back{display:inline-block;padding:.7rem 1.8rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--ink);text-decoration:none;font-size:.92rem;background:rgba(255,255,255,.04)}
+.back:hover{border-color:rgba(212,175,94,.6)}
+@media(max-width:480px){.box{padding:2.3rem 1.1rem 2rem}.gift{padding:1.8rem 1rem 1.5rem}.cta{padding:.9rem 1.5rem;font-size:.96rem}h2{font-size:1.75rem}}
 </style>
 </head>
 <body>
 <div class="box">
-  <div class="mg">MG</div>
+  <div class="mg"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2>תודה <em>שנרשמת!</em></h2>
-  <p>קיבלנו את פרטיך. <strong>משה גינזי יחזור אליך תוך 24 שעות</strong> לתיאום החברותא הראשונה שלך.</p>
-  <div class="divider"></div>
+  <p class="lead">קיבלנו את פרטיך. <strong>משה גינזי יחזור אליך תוך 24 שעות</strong> לתיאום החברותא הראשונה שלך.</p>
   <div class="gift">
-    <div class="tag">מתנה ממני</div>
+    <div class="tag">🎁 מתנה ממני</div>
     <h3>עד שנדבר, <em>קבלו ממני מתנה</em></h3>
     <p>הכנתי לכם את האפליקציה <strong>AskMosh</strong>, כדי שהלימוד שלנו יתחיל כבר עכשיו, מכל מקום ובכל שעה.</p>
     <ul>
@@ -62,15 +64,10 @@ p strong{color:#ccc4b0;font-weight:400}
       <li><span>✦</span>סיפורים עם נשמה, שיעורים קצרים ופרשת השבוע</li>
       <li><span>✦</span>זמני שבת, תפילות ותהילים, הכול במקום אחד</li>
     </ul>
-    <a href="https://askmosh.com/getapp.html">להורדת האפליקציה במתנה ←</a>
+    <a class="cta" href="https://askmosh.com/getapp.html">להורדת האפליקציה במתנה ←</a>
     <small>בחינם לגמרי · לאייפון ולאנדרואיד</small>
   </div>
-  <div class="divider"></div>
-  <div class="netivot">
-    <p>אבני תקווה — קהילה שמאמינה שכל אדם יכול לצמוח, להתחבר ולמצוא את דרכו.</p>
-    <a href="https://tikva.netivotny.org" target="_blank">היכנס לאתר אבני תקווה ←</a>
-  </div>
-  <a href="https://askmosh.com" class="back">חזור לאתר</a>
+  <a href="https://askmosh.com" class="back">חזרה לאתר</a>
 </div>
 
 <script>
