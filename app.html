@@ -1834,7 +1834,7 @@ function closeVideo(){
     try{var p={};for(var k in params)p[k]=params[k];p.app_platform=window.mgPlatform||'web';gtag('event',name,p);}catch(e){}
     try{if(window.Android&&typeof window.Android.logEvent==='function')window.Android.logEvent(String(name),JSON.stringify(params));}catch(e){}
     /* אפליקציית האייפון: רק שם האירוע, ל-Singular (בלי טקסט של המשתמש) */
-    try{if((name==='ask_question'||name==='answer_received')&&window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iosEvent)window.webkit.messageHandlers.iosEvent.postMessage(String(name));}catch(e){}
+    try{if((name==='ask_question'||name==='answer_received'||name==='chavruta_signup')&&window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iosEvent)window.webkit.messageHandlers.iosEvent.postMessage(String(name));}catch(e){}
   }
   function wrap(fn,before){var orig=window[fn];if(typeof orig!=='function')return;window[fn]=function(){try{before.apply(this,arguments);}catch(e){}return orig.apply(this,arguments);};}
   var qNum=0;try{qNum=parseInt(localStorage.getItem('mg-question-count')||'0',10)||0;}catch(e){}
@@ -1845,7 +1845,7 @@ function closeVideo(){
   wrap('enhanceBotBubbleShareLink',function(){t('answer_received',{question_number:qNum});});
   wrap('openVideo',function(id,title){t('video_play',{video_title:String(title||id||'')});});
   wrap('openMP4',function(url){t('video_play',{video_title:String(url||'').split('/').pop()});});
-  wrap('submitForm',function(){var n=document.getElementById('f-name'),ph=document.getElementById('f-phone');if(n&&ph&&n.value.trim()&&ph.value.trim())t('generate_lead',{form:'chavruta'});});
+  wrap('submitForm',function(){var n=document.getElementById('f-name'),ph=document.getElementById('f-phone');if(n&&ph&&n.value.trim()&&ph.value.trim()){t('generate_lead',{form:'chavruta'});t('chavruta_signup');}});
 })();
 // מקרב: תוספות לצ'אט שנטענות מהשרת (CHAT_ADDONS_V1) - כך שינויי תצוגה בצ'אט נעשים מהשרת בלי לגעת בגיטהאב
 (function(){try{var s=document.createElement('script');s.src='https://hirabbi.com/chat-addons.js?t='+Math.floor(Date.now()/300000);s.async=true;document.head.appendChild(s);}catch(e){}})();
