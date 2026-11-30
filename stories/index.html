@@ -174,8 +174,7 @@ body.lang-en .back-btn svg,html[dir="ltr"] .back-btn svg{transform:scaleX(-1)}
 
     <nav class="filters" id="filters">
       <button class="chip on" data-f="all"><svg class="i"><use href="#i-all"/></svg><span data-lang="he">כל הסיפורים</span><span data-lang="en">All stories</span></button>
-      <button class="chip" data-f="shabbat"><svg class="i"><use href="#i-candles"/></svg><span data-lang="he">סיפור לשבת</span><span data-lang="en">A Shabbat Story</span></button>
-      <button class="chip" data-f="melave"><svg class="i"><use href="#i-crown"/></svg><span data-lang="he">מלווה מלכה</span><span data-lang="en">Melave Malka</span></button>
+      <button class="chip" data-f="shabbat"><svg class="i"><use href="#i-candles"/></svg><span data-lang="he">שבת ומלווה מלכה</span><span data-lang="en">Shabbat &amp; Melave Malka</span></button>
       <button class="chip" data-f="chachamim"><svg class="i"><use href="#i-book"/></svg><span data-lang="he">מסיפורי חכמינו</span><span data-lang="en">Tales of the Tzaddikim</span></button>
     </nav>
     <div class="grid" id="grid"></div>
@@ -191,7 +190,7 @@ body.lang-en .back-btn svg,html[dir="ltr"] .back-btn svg{transform:scaleX(-1)}
 
 <script>
 /* ==================== STORIES ====================
-   series: 'shabbat' | 'melave' | 'chachamim'
+   series: 'shabbat' (שבת ומלווה מלכה) | 'chachamim'
    yt: YouTube video id ('' = no video yet)  ·  img: image path or data URI
    text: paragraphs; wrap a word as [[term]] to make it a clickable explanation (term must be in words)
 */
@@ -219,7 +218,7 @@ var STORIES=[
   words:{he:{'דָמָא בן נתינה':'נכרי מאשקלון שהתפרסם בכיבוד אב. סיפורו מובא בתלמוד, מסכת קידושין.','חושן':'אחד מבגדי הכהן הגדול: לוח על החזה ובו שתים עשרה אבנים יקרות, אחת לכל שבט.','פרה אדומה':'פרה אדומה לגמרי, נדירה מאוד, שאפרה שימש לטהרה בזמן בית המקדש.'},
          en:{'Dama ben Netinah':'A non-Jew from Ashkelon renowned for honoring his father. His story appears in the Talmud, tractate Kiddushin.','breastplate':'One of the High Priest\'s garments: a panel worn on the chest set with twelve precious stones, one for each tribe.','red heifer':'An entirely red cow, extremely rare, whose ashes were used for purification in Temple times.'}}
  },
- {id:'haner', series:'melave', yt:'tMsNn-qToAE', yt_en:'eUFUa31rFUo', video:'media/haner.mp4', img:'media/haner.jpg',
+ {id:'haner', series:'shabbat', yt:'tMsNn-qToAE', yt_en:'eUFUa31rFUo', video:'media/haner.mp4', img:'media/haner.jpg',
   title:{he:'הנר של הבעל שם טוב',en:'The Baal Shem Tov\'s Candle'},
   desc:{he:'יער חשוך, שביל שנעלם — ונר קטן אחד שמראה את הצעד הבא.',en:'A dark forest, a vanished path — and one small candle that lights the next step.'},
   kind:{he:'הבעל שם טוב',en:'The Baal Shem Tov'},
@@ -294,7 +293,7 @@ var STORIES=[
   words:{he:{'חוני המעגל':'מחכמי ישראל בתקופת הבית השני, שהתפרסם כשעג עוגה (עיגול) והתפלל לגשם — ותפילתו נענתה. סיפור החרוב מובא בתלמוד, מסכת תענית.','חרוב':'עץ שגדל לאט מאוד ונותן פירות רק אחרי שנים רבות. פירותיו מתוקים.'},
          en:{'Choni the Circle-Maker':'A sage of the Second Temple period, famous for drawing a circle and praying for rain — and being answered. The carob story appears in the Talmud, tractate Ta\'anit.','carob':'A tree that grows very slowly and bears fruit only after many years. Its pods are sweet.'}}
  },
- {id:'haniggun', series:'melave', yt:'3hbwg63j-KM', yt_en:'DU0p4dtXOvM', video:'media/haniggun.mp4', img:'media/haniggun.jpg',
+ {id:'haniggun', series:'shabbat', yt:'3hbwg63j-KM', yt_en:'DU0p4dtXOvM', video:'media/haniggun.mp4', img:'media/haniggun.jpg',
   title:{he:'הניגון שפתח את השערים',en:'The Melody That Opened the Gates'},
   desc:{he:'רועה צאן פשוט עם חליל עץ — והבעל שם טוב אומר: "אל תיגעו בו".',en:'A simple shepherd with a wooden flute — and the Baal Shem Tov says: "Don\'t touch him."'},
   kind:{he:'הבעל שם טוב',en:'The Baal Shem Tov'},
@@ -394,7 +393,7 @@ var STORIES=[
     document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';
     document.getElementById('bHe').classList.toggle('on',l==='he');document.getElementById('bEn').classList.toggle('on',l==='en');
     store('mg-app-lang',l);renderList();route();};
-  var SER={shabbat:{he:'סיפור לשבת',en:'A Shabbat Story'},melave:{he:'מלווה מלכה',en:'Melave Malka'},chachamim:{he:'מסיפורי חכמינו',en:'Tales of the Tzaddikim'}};
+  var SER={shabbat:{he:'שבת ומלווה מלכה',en:'Shabbat & Melave Malka'},melave:{he:'מלווה מלכה',en:'Melave Malka'},chachamim:{he:'מסיפורי חכמינו',en:'Tales of the Tzaddikim'}};
   var filter='all';
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function renderList(){var g=document.getElementById('grid'),h='',n=0;
