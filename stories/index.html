@@ -195,7 +195,7 @@ body.lang-en .back-btn svg,html[dir="ltr"] .back-btn svg{transform:scaleX(-1)}
    text: paragraphs; wrap a word as [[term]] to make it a clickable explanation (term must be in words)
 */
 var STORIES=[
- {id:'para', series:'shabbat', yt:'', yt_en:'', video:'media/para.mp4', img:'media/para.jpg',
+ {id:'para', series:'shabbat', yt:'', yt_en:'', video:'media/para.mp4', video_en:'media/para-en.mp4', img:'media/para.jpg',
   title:{he:'הפרה ששמרה שבת',en:'The Cow That Kept Shabbat'},
   desc:{he:'פרה שעבדה כל השבוע — ובשבת סירבה לזוז. ומה לחש לה בעליה הקודם?',en:'A cow that worked all week, and on Shabbat refused to move. What did her old owner whisper to her?'},
   kind:{he:'רבי יוחנן בן תורתא',en:'Rabbi Yochanan ben Torta'},
@@ -434,7 +434,7 @@ var STORIES=[
     h+='<button class="back" id="back">'+(L==='he'?'→ לכל הסיפורים':'← All stories')+'</button>';
     h+='<div class="s-tag">'+SER[s.series][L]+(s.kind?' · '+esc(s.kind[L]):'')+'</div><h2 class="s-title">'+esc(s.title[L])+'</h2>';
     var yid=(L==='en'&&s.yt_en)?s.yt_en:s.yt;
-    if(yid)h+='<div class="video yt-face" data-yt="'+yid+'" role="button" tabindex="0" aria-label="'+esc(s.title[L])+'"><img src="'+s.img+'" alt=""><span class="yt-play"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span></div>';else if(s.video)h+='<div class="video"><video src="'+s.video+'" poster="'+s.img+'" controls playsinline preload="auto"></video></div>';
+    if(yid)h+='<div class="video yt-face" data-yt="'+yid+'" role="button" tabindex="0" aria-label="'+esc(s.title[L])+'"><img src="'+s.img+'" alt=""><span class="yt-play"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span></div>';else if(s.video)h+='<div class="video"><video src="'+((L==='en'&&s.video_en)?s.video_en:s.video)+'" poster="'+s.img+'" controls playsinline preload="auto"></video></div>';
     else h+='<img class="s-img" src="'+s.img+'" alt="">';
     h+='<div class="tools"><button class="tool" id="fsUp">A+</button><button class="tool" id="fsDn">A−</button></div>';
     h+='<div class="s-text" id="sText">'+s.text[L].map(function(p){return '<p>'+termify(p,w)+'</p>'}).join('')+'</div>';
