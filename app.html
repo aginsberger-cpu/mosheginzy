@@ -1097,7 +1097,7 @@ inp.value='';inp.style.height='40px';isSending=true;addMsg(txt,'user');showTypin
 // יצחק ביקש שזה יתחיל להיכתב מייד). שאר הזרימה (הודעת "מקליד...",
 // שמירת היסטוריה מקומית, סנכרון ל-Google Sheets, הקראה בקול) נשארה
 // בדיוק אותו דבר, רק בסוף ההזרמה במקום מיד.
-var fullText='';var bubbleEl=null;var finalNoAnswer=false;var finalIsHalacha=false;var finalVideos=[];var finalShowRatingPrompt=false;var finalOfferPush=null;var finalSoftware=null;var finalChavruta=null;var finalShidduch=false;var finalSaveChat=false;var prayerData=null;var isPrayer=false;var spokeEarly=false;
+var fullText='';var bubbleEl=null;var finalNoAnswer=false;var finalIsHalacha=false;var finalVideos=[];var finalShowRatingPrompt=false;var finalOfferPush=null;var finalSoftware=null;var finalChavruta=null;var finalShidduch=false;var finalSaveChat=false;var finalZmanim=false;var prayerData=null;var isPrayer=false;var spokeEarly=false;
 fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:getMekarevUserId(),message:txt,lang:currentLang==='en'?'en':'he'})}).then(function(res){
   if(!res.ok||!res.body)throw new Error('http '+res.status);
   var reader=res.body.getReader();var decoder=new TextDecoder('utf-8');var buffer='';
@@ -1145,7 +1145,7 @@ fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'applicatio
           // ורק אם התלמיד/ה עוד לא רשום/ה ולא סירב/ה בעבר.
           finalOfferPush=payload.offerPush||null;
           // מקרב: מילת קוד של תוכנה להורדה -> כרטיס עם כפתורים (ראה addSoftwareCard)
-          finalSoftware=payload.software||null;finalChavruta=payload.chavrutaSignup||null;finalShidduch=!!payload.shidduch;finalSaveChat=!!payload.saveChat;
+          finalSoftware=payload.software||null;finalChavruta=payload.chavrutaSignup||null;finalShidduch=!!payload.shidduch;finalSaveChat=!!payload.saveChat;finalZmanim=!!payload.zmanim;
         }
       }
       return pump();
@@ -1185,7 +1185,7 @@ fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'applicatio
     if(finalSoftware)addSoftwareCard(finalSoftware);
     if(finalChavruta)addChavrutaSignupCard(finalChavruta);
     if(finalShidduch)addShidduchCard();
-    if(finalSaveChat)addSaveChatBtn();
+    if(finalZmanim)addZmanimBtn();if(finalSaveChat)addSaveChatBtn();
   }else{
     rmTyping();addMsg(currentLang==='en'?'Moshe could not respond — please try again 🙏':'משה לא הצליח לענות — נסה שוב 🙏','bot');
   }
@@ -1456,6 +1456,16 @@ function shareChat(){
   if(window.Android&&window.Android.shareApp){window.Android.shareApp(msg);}
   else if(navigator.share){navigator.share({title:'AskMosh',text:msg}).catch(function(){});}
   else{window.open('https://wa.me/?text='+encodeURIComponent(msg.slice(-6000)),'_blank');} /* shortcut: קישור וואטסאפ מוגבל באורך, שולחים את סוף השיחה; לשדרג אם יתלוננו */
+}
+/* ZMANIM_BTN_V1 - כפתור שפותח את זמני היום, מתחת לתשובה על זמנים (השרת מסמן zmanim) */
+function addZmanimBtn(){
+  var w=document.getElementById('chat-msgs');
+  var div=document.createElement('div');div.className='referral-suggestion';
+  var actions=document.createElement('div');actions.className='referral-actions';
+  var b=document.createElement('button');b.type='button';b.className='referral-btn followup';
+  b.textContent=currentLang==='en'?'🕒 Daily zmanim':'🕒 לזמני היום';
+  b.onclick=function(){window.location.href='zmanim/';};
+  actions.appendChild(b);div.appendChild(actions);w.appendChild(div);w.scrollTop=w.scrollHeight;
 }
 function addSaveChatBtn(){
   var w=document.getElementById('chat-msgs');var old=document.getElementById('save-chat-btn');if(old)old.remove();
