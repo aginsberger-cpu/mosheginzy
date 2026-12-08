@@ -1323,7 +1323,7 @@ function addReferralSuggestion(question,isHalacha){
   var actions=document.createElement('div');actions.className='referral-actions';
   var waBtn=document.createElement('button');waBtn.type='button';waBtn.className='referral-btn';
   if(useHalacha){
-    waBtn.textContent=currentLang==='en'?'📞 Contact the halacha line on WhatsApp':'📞 פנה לקו ההלכה בוואטסאפ';
+    waBtn.textContent=currentLang==='en'?'📞 Contact the halacha line on WhatsApp':'📞 פנה לבית ההוראה בוואטסאפ';
     waBtn.onclick=function(){window.open('https://wa.me/'+cachedHalachaPhone+'?text='+encodeURIComponent(question),'_blank');};
   }else{
     waBtn.textContent=currentLang==='en'?'💬 Send to Moshe on WhatsApp':'💬 שלח למשה בוואטסאפ';
