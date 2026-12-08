@@ -135,6 +135,16 @@ textarea{font-family:var(--font)}
 .bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:.58rem;font-weight:500;cursor:pointer;border:none;background:none;font-family:var(--font);transition:color .2s;text-decoration:none}
 .bn-item.active{color:#E8C040}
 .bn-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.yt-thumb{position:relative;width:100%;padding-bottom:56.25%;overflow:hidden;cursor:pointer;background:#000;border-radius:0 0 var(--r) var(--r)}
+.yt-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(201,168,76,.92);color:#1a1408;display:flex;align-items:center;justify-content:center;font-size:22px;padding-inline-start:4px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#qv-pop{display:none;position:fixed;inset:0;z-index:999;background:#000;flex-direction:column}
+#qv-pop.open{display:flex}
+.qv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:rgba(0,0,0,.8);flex-shrink:0}
+.qv-close{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font-size:.95rem;font-weight:700;padding:10px 20px}
+.qv-title{color:rgba(255,255,255,.75);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qv-frame{position:relative;flex:1;max-height:85vh;margin:auto 0;background:#000;overflow:hidden}
+.qv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
 .yt-wrap{position:relative;width:100%;padding-bottom:56.25%;border-radius:0 0 var(--r) var(--r);overflow:hidden;max-height:220px}
 .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;max-height:220px}
 .in-app .header{padding-top:calc(16px + max(env(safe-area-inset-top,0px),28px))}
@@ -708,7 +718,8 @@ function renderQuestion() {
 
   var videoHtml = '';
   if (videoId && showVideo) {
-    videoHtml = '<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/' + videoId + '" allowfullscreen></iframe></div>';
+    window.__qvTitle = qTitle;
+    videoHtml = '<div class="yt-thumb" onclick="openQVideo(\'' + videoId + '\')"><img src="/img/covers/' + videoId + '.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg\'" alt="" loading="lazy"><span class="yt-play">▶</span></div>';
   } else if (showVideo) {
     videoHtml = '<div class="vid-placeholder"><div class="vid-placeholder-inner"><div class="vid-play">▶</div><span style="color:var(--muted);font-size:13px">' + s.vidPlaceholder + '</span></div></div>';
   }
@@ -1193,5 +1204,13 @@ document.getElementById("moshePhoto").onerror = function() {
 })();
 </script>
 <!-- ===== סוף התיקון ===== -->
+<div id="qv-pop"><div class="qv-top"><button class="qv-close" onclick="closeQVideo()">✕ <span id="qv-close-t">סגור</span></button><span class="qv-title" id="qv-title"></span></div><div class="qv-frame"><iframe id="qv-iframe" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
+<script>/* סרטון שאלת השבוע נפתח על כל המסך עם X – כמו בשאר הסרטונים באפליקציה */
+function openQVideo(id){var en=(typeof lang!=='undefined'&&lang==='en');document.getElementById('qv-close-t').textContent=en?'Close':'סגור';
+document.getElementById('qv-title').textContent=window.__qvTitle||'';document.getElementById('qv-iframe').src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+document.getElementById('qv-pop').classList.add('open');document.body.style.overflow='hidden';}
+function closeQVideo(){document.getElementById('qv-iframe').src='';document.getElementById('qv-pop').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeQVideo();});
+</script>
 </body>
 </html>
