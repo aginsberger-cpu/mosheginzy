@@ -2113,6 +2113,9 @@ if(mp&&typeof window.openMP4==='function'){e.preventDefault();window.openMP4(mp)
     btn.classList.remove('on');btn.setAttribute('aria-pressed','false');label();
   }
   btn.addEventListener('click',function(e){e.preventDefault();if(on)stop();else start();});
+  // מי שהועבר למודל הזול לא מקבל את הכפתור (השרת מחליט; בזמן שיחה פעילה לא מסתירים כדי שאפשר יהיה לסיים)
+  function allow(){try{if(on||document.hidden)return;fetch(MEKAREV_API+'/api/voice-allowed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:getMekarevUserId()})}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&!on)btn.style.display=j.allowed===false?'none':'';},function(){});}catch(e){}}
+  allow();document.addEventListener('visibilitychange',allow);
 })();
 </script>
 <!-- /CONVO_V1 -->
