@@ -2023,5 +2023,92 @@ if(yt&&typeof window.openVideo==='function'){e.preventDefault();window.openVideo
 if(mp&&typeof window.openMP4==='function'){e.preventDefault();window.openMP4(mp);var vt=document.getElementById('vpop-title');if(vt)vt.textContent=title;}
 },true);})();
 </script>
+<!-- CONVO_V1: כפתור "שיחה שוטפת". תוספת בלבד - לא משנה שום קוד קיים. מדברים, מקרב עונה בקול את כל התשובה, וחוזר להקשיב לבד. -->
+<style>
+#convo-btn.on{background:var(--gold);border-color:var(--gold);}
+#convo-btn.on svg{stroke:#0f0f0f;}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById('chat-input-bar'),mic=document.getElementById('mic-btn'),inp=document.getElementById('chat-input');
+  if(!bar||!mic||!inp||mic.style.display==='none'||typeof speakText!=='function'||typeof enhanceBotBubbleShareLink!=='function')return; // אין מיקרופון או שהאתר השתנה - לא מוסיפים כפתור
+  var btn=document.createElement('button');btn.className='mic-btn';btn.id='convo-btn';btn.type='button';
+  btn.setAttribute('aria-pressed','false');
+  function label(){var t=on?(currentLang==='en'?'End voice conversation':'סיום שיחה שוטפת'):(currentLang==='en'?'Voice conversation':'שיחה שוטפת');btn.setAttribute('aria-label',t);btn.title=t;}
+  btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="6" x2="16" y2="18"/><line x1="20" y1="10" x2="20" y2="14"/></svg>';
+  bar.appendChild(btn);
+
+  var on=false,timer=null,queue=[],chain=Promise.resolve(),pending=0,playing=null,gen=0,nSaid=0,lastFull=null,wasListening=false,silent=0,idleSince=0;
+  label();
+  function split(t){ // משפטים; משפט קצר מדי מצטרף לבא אחריו
+    var parts=String(t||'').match(/[^.!?؟\n]+[.!?؟]*\s*/g)||[],out=[],cur='';
+    for(var i=0;i<parts.length;i++){cur+=parts[i];if(cur.trim().length>=25){out.push(cur.trim());cur='';}}
+    if(cur.trim())out.push(cur.trim());
+    return out;
+  }
+  function clean(s){return s.replace(/https?:\/\/\S+/g,' ').replace(/[*_#`>]/g,' ').replace(/\s+/g,' ').trim();}
+  function say(list){
+    list.forEach(function(s){
+      s=clean(s);if(s.length<2)return;
+      var g=gen;pending++;
+      chain=chain.then(function(){ // פנייה אחת בכל רגע לשירות הקול, לפי הסדר
+        if(g!==gen)return null;
+        return fetch(MEKAREV_API+'/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:s,lang:currentLang==='en'?'en':'he'})})
+          .then(function(r){if(!r.ok)throw new Error('speak '+r.status);return r.arrayBuffer();})
+          .then(function(b){return audioCtx.decodeAudioData(b);});
+      }).then(function(buf){pending--;if(buf&&g===gen){queue.push(buf);play();}},function(e){pending--;console.warn('convo speak:',e);});
+    });
+  }
+  function play(){
+    if(playing||!queue.length)return;
+    var src=audioCtx.createBufferSource();src.buffer=queue.shift();src.connect(audioCtx.destination);
+    src.onended=function(){if(playing===src){playing=null;play();}};
+    playing=src;src.start(0);
+  }
+  function hush(){gen++;queue=[];if(playing){var p=playing;playing=null;try{p.stop();}catch(e){}}}
+  function speaking(){return !!playing||queue.length>0||pending>0;}
+
+  // כשהשיחה השוטפת פעילה, ההקראה של האתר עוברת דרכנו: כל התשובה, לא רק המשפט הראשון, וגם אם כפתור ההשתקה לחוץ
+  var origSpeak=speakText,origEnh=enhanceBotBubbleShareLink;
+  speakText=function(t){
+    if(!on)return origSpeak.apply(this,arguments);
+    if(t===lastFull)return; // כל התשובה כבר נשלחה להקראה
+    var s=split(t);if(nSaid===0&&s.length){say([s[0]]);nSaid=1;} // המשפט הראשון, מוקדם
+  };
+  enhanceBotBubbleShareLink=function(el,full){
+    var r=origEnh.apply(this,arguments);
+    if(on){try{lastFull=full;say(split(full).slice(nSaid));nSaid=0;}catch(e){}}
+    return r;
+  };
+  mic.addEventListener('click',function(){if(on)hush();}); // לחיצה על המיקרופון באמצע תשובה קוטעת את מקרב
+
+  function tick(){
+    var listening=mic.classList.contains('listening'),text=inp.value.trim();
+    if(wasListening&&!listening){
+      if(text&&!isSending){silent=0;nSaid=0;lastFull=null;sendMsg();} // שולחים מיד, בלי ההמתנה הרגילה
+      else if(!text){silent++;if(silent>=3){stop();return;}} // שלוש פעמים שקט - מסיימים לבד
+    }
+    wasListening=listening;
+    if(listening||isSending||speaking()||text){idleSince=0;return;}
+    if(!idleSince){idleSince=Date.now();return;}
+    if(Date.now()-idleSince>400){idleSince=0;mic.click();} // מקרב סיים לדבר - חוזרים להקשיב
+  }
+  function start(){
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    if(currentAudio){try{currentAudio.stop();}catch(e){}currentAudio=null;}
+    on=true;silent=0;nSaid=0;lastFull=null;wasListening=false;idleSince=0;
+    btn.classList.add('on');btn.setAttribute('aria-pressed','true');label();
+    timer=setInterval(tick,250);
+  }
+  function stop(){
+    on=false;clearInterval(timer);hush();
+    if(window.stopMic)window.stopMic();
+    btn.classList.remove('on');btn.setAttribute('aria-pressed','false');label();
+  }
+  btn.addEventListener('click',function(e){e.preventDefault();if(on)stop();else start();});
+})();
+</script>
+<!-- /CONVO_V1 -->
 </body>
 </html>
