@@ -2082,6 +2082,11 @@ if(mp&&typeof window.openMP4==='function'){e.preventDefault();window.openMP4(mp)
   };
   mic.addEventListener('click',function(){if(on)hush();}); // לחיצה על המיקרופון באמצע תשובה קוטעת את מקרב
 
+  // המסך נשאר דולק כל זמן שהשיחה השוטפת פעילה (בדפדפנים שתומכים בזה)
+  var wl=null;
+  function wake(){try{if(on&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){wl=l;},function(){});}catch(e){}}
+  document.addEventListener('visibilitychange',wake);
+
   function tick(){
     var listening=mic.classList.contains('listening'),text=inp.value.trim();
     if(wasListening&&!listening){
@@ -2099,10 +2104,11 @@ if(mp&&typeof window.openMP4==='function'){e.preventDefault();window.openMP4(mp)
     if(currentAudio){try{currentAudio.stop();}catch(e){}currentAudio=null;}
     on=true;silent=0;nSaid=0;lastFull=null;wasListening=false;idleSince=0;
     btn.classList.add('on');btn.setAttribute('aria-pressed','true');label();
-    timer=setInterval(tick,250);
+    timer=setInterval(tick,250);wake();
   }
   function stop(){
     on=false;clearInterval(timer);hush();
+    if(wl){try{wl.release();}catch(e){}wl=null;}
     if(window.stopMic)window.stopMic();
     btn.classList.remove('on');btn.setAttribute('aria-pressed','false');label();
   }
