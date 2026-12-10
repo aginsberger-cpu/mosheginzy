@@ -1125,7 +1125,7 @@ fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'applicatio
         }else if(payload.type==='done'){
           finalNoAnswer=Boolean(payload.noAnswer);
           if(payload.prayer)isPrayer=true;
-          finalIsHalacha=Boolean(payload.isHalacha);
+          finalIsHalacha=Boolean(payload.isHalacha);window._refQ=payload.referralQuestion||'';
           // מקרב: השרת מחזיר כאן גם עד שני סרטונים רלוונטיים שנבחרו
           // אוטומטית לפי השאלה/התשובה (ראה getVideoSuggestions ב-
           // server.js של מקרב) - עד עכשיו השדה הזה פשוט לא נקרא כאן
@@ -1178,7 +1178,7 @@ fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'applicatio
     // מקרב: בדיוק כמו באתר/אפליקציית מקרב עצמה - אם המנוע סימן שהתשובה
     // לא כיסתה את השאלה במדויק (noAnswer), מציעים בנוסף פנייה ישירה
     // למשה בוואטסאפ, או להשאיר את השאלה לבירור עם התראה בהמשך.
-    if(finalNoAnswer)addReferralSuggestion(txt,finalIsHalacha);
+    if(finalNoAnswer)addReferralSuggestion(window._refQ||txt,finalIsHalacha);
     if(finalVideos&&finalVideos.length)addVideoSuggestions(finalVideos);
     if(finalShowRatingPrompt)addRatingPrompt();
     if(finalOfferPush)addPushOfferPrompt(finalOfferPush);
