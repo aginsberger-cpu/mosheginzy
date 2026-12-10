@@ -2084,7 +2084,8 @@ if(mp&&typeof window.openMP4==='function'){e.preventDefault();window.openMP4(mp)
 
   // המסך נשאר דולק כל זמן שהשיחה השוטפת פעילה (בדפדפנים שתומכים בזה)
   var wl=null;
-  function wake(){try{if(on&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){wl=l;},function(){});}catch(e){}}
+  function nat(x){try{if(window.Android&&window.Android.setKeepScreenOn)window.Android.setKeepScreenOn(x);else if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iosKeepAwake)window.webkit.messageHandlers.iosKeepAwake.postMessage(x?'on':'off');}catch(e){}} // האפליקציה: להשאיר מסך דלוק
+  function wake(){try{if(on&&document.visibilityState==='visible')nat(true);if(on&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){wl=l;},function(){});}catch(e){}}
   document.addEventListener('visibilitychange',wake);
 
   function tick(){
@@ -2108,7 +2109,7 @@ if(mp&&typeof window.openMP4==='function'){e.preventDefault();window.openMP4(mp)
   }
   function stop(){
     on=false;clearInterval(timer);hush();
-    if(wl){try{wl.release();}catch(e){}wl=null;}
+    if(wl){try{wl.release();}catch(e){}wl=null;}nat(false);
     if(window.stopMic)window.stopMic();
     btn.classList.remove('on');btn.setAttribute('aria-pressed','false');label();
   }
