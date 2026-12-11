@@ -110,7 +110,7 @@ function mgAddMsg(txt, who) {
   if (who === 'bot') {
     var av = document.createElement('div');
     av.style.cssText = 'width:36px;height:36px;border-radius:50%;flex-shrink:0;overflow:hidden;border:1.5px solid rgba(212,175,55,0.3);';
-    av.innerHTML = '<img src="תמונה מצוינת משה גינזי.png" style="width:100%;height:100%;object-fit:cover;object-position:top" onerror="this.parentElement.innerHTML=\'<div style=color:#d4af37;text-align:center;line-height:36px;font-weight:bold>מ</div>\'">';
+    av.innerHTML = '<img src="moshe-avatar-160.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top" onerror="this.parentElement.innerHTML=\'<div style=color:#d4af37;text-align:center;line-height:36px;font-weight:bold>מ</div>\'">';
     row.appendChild(av);
   }
 
@@ -133,7 +133,7 @@ function mgShowTyping() {
   var row = document.createElement('div');
   row.id = 'mg-typing';
   row.style.cssText = 'display:flex;gap:10px;padding:0 8px;direction:rtl;margin-bottom:14px;';
-  row.innerHTML = '<div style="width:36px;height:36px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(212,175,55,0.3);flex-shrink:0"><img src="תמונה מצוינת משה גינזי.png" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><div style="padding:12px 16px;color:rgba(212,175,55,0.5);font-size:.85rem">...משה חושב</div>';
+  row.innerHTML = '<div style="width:36px;height:36px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(212,175,55,0.3);flex-shrink:0"><img src="moshe-avatar-160.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><div style="padding:12px 16px;color:rgba(212,175,55,0.5);font-size:.85rem">...משה חושב</div>';
   w.appendChild(row);
   w.scrollTop = w.scrollHeight;
 }
