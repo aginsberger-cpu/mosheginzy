@@ -8,6 +8,14 @@
   // Apps Script proxy URL - same as dashboard
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1IJHkaBhhmqmPIvyPEY8Xr_-OYRZf3KNrRRezqeDUgkJP3IkTLPGUt_y1Hx811avx/exec';
 
+  // ביחד: notifications with type 'beyachad-keep' / 'beyachad-love' go only to users who chose that department on the Together page
+  function mgAudienceOk(n){
+    var t = String((n && n.type) || '');
+    if (t.indexOf('beyachad-') !== 0) return true;
+    var dept = null; try { dept = JSON.parse(localStorage.getItem('beyachad-dept') || 'null'); } catch(e) {}
+    return dept === t.slice(9);
+  }
+
   // ============ NOTIFICATIONS ============
   
   function getLastSeenTimestamp() {
@@ -23,7 +31,7 @@
     fetch(SCRIPT_URL + '?action=getNotifications&since=' + since)
       .then(function(r){ return r.json(); })
       .then(function(data){
-        var ml=(localStorage.getItem('mg-app-lang')||'he');var mine=(data&&data.notifications||[]).filter(function(n){return !n.language||n.language==='all'||n.language===ml;});
+        var ml=(localStorage.getItem('mg-app-lang')||'he');var mine=(data&&data.notifications||[]).filter(function(n){return (!n.language||n.language==='all'||n.language===ml)&&mgAudienceOk(n);});
         if (data.success && mine.length > 0) {
           showNotificationBadge(mine.length);
           window._mgNotifications = data.notifications;
@@ -258,7 +266,7 @@
       .then(function(r){ return r.json(); })
       .then(function(data){
         var arr = (data && data.notifications) || [];
-        arr = arr.filter(function(n){ return !n.language || n.language === 'all' || n.language === lang; });
+        arr = arr.filter(function(n){ return (!n.language || n.language === 'all' || n.language === lang) && mgAudienceOk(n); });
         if (!arr.length) { list.textContent = isHe ? 'אין התראות כרגע.' : 'No notifications yet.'; return; }
         var maxTs = 0; arr.forEach(function(n){ if (n.timestamp > maxTs) maxTs = n.timestamp; });
         if (maxTs) setLastSeenTimestamp(maxTs);
@@ -269,6 +277,11 @@
           var t = document.createElement('div'); t.style.cssText = 'color:#F4F1EA;font-weight:700;margin-bottom:4px;font-size:15px;'; t.textContent = n.title || ''; item.appendChild(t);
           var m = document.createElement('div'); m.style.cssText = 'color:#AFBAD0;font-size:14px;line-height:1.5;margin-bottom:6px;'; m.textContent = n.message || ''; item.appendChild(m);
           var d = document.createElement('div'); d.style.cssText = 'color:#7E8AA3;font-size:12px;'; d.textContent = n.date || ''; item.appendChild(d);
+          if (String(n.type||'').indexOf('beyachad-') === 0) {
+            item.style.cursor = 'pointer';
+            var hb = document.createElement('div'); hb.style.cssText = 'color:#E8C468;font-size:13px;margin-top:6px;font-weight:700;'; hb.textContent = isHe ? 'לדף ביחד ←' : 'Open Together →'; item.appendChild(hb);
+            item.onclick = function(){ overlay.remove(); location.href = '/beyachad/' + (isHe ? '' : '?lang=en') + '#' + String(n.type).slice(9); };
+          }
           if (n.type === 'video' && n.videoId) {
             item.style.cursor = 'pointer';
             var h = document.createElement('div'); h.style.cssText = 'color:#E8C468;font-size:13px;margin-top:6px;font-weight:700;'; h.textContent = isHe ? '▶ לצפייה' : '▶ Watch'; item.appendChild(h);
