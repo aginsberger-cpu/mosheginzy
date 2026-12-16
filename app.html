@@ -1102,7 +1102,7 @@ inp.value='';inp.style.height='40px';isSending=true;addMsg(txt,'user');showTypin
 // שמירת היסטוריה מקומית, סנכרון ל-Google Sheets, הקראה בקול) נשארה
 // בדיוק אותו דבר, רק בסוף ההזרמה במקום מיד.
 var fullText='';var bubbleEl=null;var finalNoAnswer=false;var finalIsHalacha=false;var finalVideos=[];var finalShowRatingPrompt=false;var finalOfferPush=null;var finalSoftware=null;var finalChavruta=null;var finalShidduch=false;var finalSaveChat=false;var finalZmanim=false;var prayerData=null;var isPrayer=false;var spokeEarly=false;
-fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:getMekarevUserId(),message:txt,lang:currentLang==='en'?'en':'he'})}).then(function(res){
+fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:getMekarevUserId(),message:txt,lang:currentLang==='en'?'en':'he',timezone:mgTz(),geoBtn:1,loc:mgLoc()})}).then(function(res){
   if(!res.ok||!res.body)throw new Error('http '+res.status);
   var reader=res.body.getReader();var decoder=new TextDecoder('utf-8');var buffer='';
   function pump(){
@@ -1149,7 +1149,7 @@ fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'applicatio
           // ורק אם התלמיד/ה עוד לא רשום/ה ולא סירב/ה בעבר.
           finalOfferPush=payload.offerPush||null;
           // מקרב: מילת קוד של תוכנה להורדה -> כרטיס עם כפתורים (ראה addSoftwareCard)
-          finalSoftware=payload.software||null;finalChavruta=payload.chavrutaSignup||null;finalShidduch=!!payload.shidduch;finalSaveChat=!!payload.saveChat;finalZmanim=!!payload.zmanim;
+          finalSoftware=payload.software||null;finalChavruta=payload.chavrutaSignup||null;finalShidduch=!!payload.shidduch;finalSaveChat=!!payload.saveChat;finalZmanim=!!payload.zmanim;window._zmAsk=payload.zmanimAsk||null;
         }
       }
       return pump();
@@ -1462,13 +1462,13 @@ function shareChat(){
   else{window.open('https://wa.me/?text='+encodeURIComponent(msg.slice(-6000)),'_blank');} /* shortcut: קישור וואטסאפ מוגבל באורך, שולחים את סוף השיחה; לשדרג אם יתלוננו */
 }
 /* ZMANIM_BTN_V1 - כפתור שפותח את זמני היום, מתחת לתשובה על זמנים (השרת מסמן zmanim) */
-function addZmanimBtn(){
+function mgTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}}function mgLoc(){try{var v=JSON.parse(localStorage.getItem('mg-shabbat-city')||'null');if(v&&v.length===5)return{n:v[0],la:+v[1],lo:+v[2]};}catch(e){}return null;}function mgZmClick(b,div){var ask=window._zmAsk,go=function(){window.location.href='zmanim/';};if(!ask||!navigator.geolocation){go();return;}var en=currentLang==='en';b.disabled=true;b.textContent=en?'Locating…':'מאתר מיקום…';navigator.geolocation.getCurrentPosition(function(pos){var tz=mgTz()||'Asia/Jerusalem',c=['המיקום שלך',pos.coords.latitude.toFixed(4),pos.coords.longitude.toFixed(4),tz,tz==='Asia/Jerusalem'?20:18];try{localStorage.setItem('mg-shabbat-city',JSON.stringify(c));}catch(e){}try{fetch(MEKAREV_API+'/api/loc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:getMekarevUserId(),timezone:tz,geoBtn:1,loc:mgLoc()})}).catch(function(){});}catch(e){}if(!ask.rows||!ask.rows.length){go();return;}var q='latitude='+c[1]+'&longitude='+c[2]+'&tzid='+encodeURIComponent(tz),d=new Date(),p=function(n){return(n<10?'0':'')+n;};var u=ask.t==='s'?'https://www.hebcal.com/shabbat?cfg=json&geo=pos&'+q+'&M=on&lg=s&b='+c[4]:'https://www.hebcal.com/zmanim?cfg=json&'+q+'&date='+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());fetch(u).then(function(r){return r.json();}).then(function(j){var out=[];ask.rows.forEach(function(r){var v='';if(ask.t==='s'){(j.items||[]).forEach(function(it){if(it.category===r[0]&&!v)v=it.date;});}else v=(j.times||{})[r[0]]||'';var m=String(v).match(/T(\d\d):(\d\d)/);if(m)out.push(r[1]+': '+m[1]+':'+m[2]);});if(!out.length){go();return;}var t=document.createElement('div');t.style.cssText='margin:0 0 8px;font-weight:700;white-space:pre-line;color:inherit;';t.textContent=out.join('\n')+'\n'+(en?'(for your current location)':'(לפי המיקום שלך כרגע)');div.insertBefore(t,div.firstChild);b.disabled=false;b.textContent=en?'🕒 All daily zmanim':'🕒 לכל זמני היום';b.onclick=go;var w=document.getElementById('chat-msgs');if(w)w.scrollTop=w.scrollHeight;}).catch(go);},go,{timeout:10000,maximumAge:60000});}function addZmanimBtn(){
   var w=document.getElementById('chat-msgs');
   var div=document.createElement('div');div.className='referral-suggestion';
   var actions=document.createElement('div');actions.className='referral-actions';
   var b=document.createElement('button');b.type='button';b.className='referral-btn followup';
-  b.textContent=currentLang==='en'?'🕒 Daily zmanim':'🕒 לזמני היום';
-  b.onclick=function(){window.location.href='zmanim/';};
+  b.textContent=window._zmAsk?(currentLang==='en'?'📍 Times for my location':'📍 הזמנים לפי המיקום שלי'):(currentLang==='en'?'🕒 Daily zmanim':'🕒 לזמני היום');
+  b.onclick=function(){mgZmClick(b,div);};
   actions.appendChild(b);div.appendChild(actions);w.appendChild(div);w.scrollTop=w.scrollHeight;
 }
 function addSaveChatBtn(){
