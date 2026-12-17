@@ -117,8 +117,11 @@ document.getElementById('reload').onclick=function(){login(KEY).catch(function()
 try{var k0=sessionStorage.getItem('mt-k');if(k0)login(k0).catch(function(){})}catch(e){}
 
 /* התאמה */
-var US=/ניו|לייקווד|ארה|ג׳רזי|ג'רזי|ברוקלין|מיאמי|לוס|שיקגו|בוסטון|פילדלפיה|new|nj|ny|usa/i,IL=/ירושלים|תל אביב|חיפה|ישראל|בני ברק|מודיעין|israel|באר שבע|נתניה|רמת גן|פתח תקווה/i;
-function region(c){c=String(c||'');return US.test(c)?'ארה״ב':IL.test(c)?'ישראל':c}
+var IL=/ירושלים|תל[ -]אביב|חיפה|ישראל|בני[ -]ברק|מודיעין|באר[ -]שבע|נתניה|רמת[ -]גן|פתח[ -]תקו|israel|jerusalem|tel[ -]?aviv|haifa|netanya|bnei brak|beit shemesh|ashdod|raanana|ra'anana|modiin/i,
+  US=/ניו|לייקווד|ארה["״׳']*ב|ארצות הברית|ג[׳']רזי|ברוקלין|קווינס|מונסי|קליפטון|פאסאיק|טינק|פלורידה|קליפורניה|טקסס|מיאמי|לוס אנג|שיקגו|בוסטון|פילדלפיה|בולטימור|אטלנטה|וגאס|\bnew (york|jersey)|\bn\.?[jy]\b|\busa?\b|brooklyn|queens|manhattan|bronx|monsey|lakewood|clifton|passaic|teaneck|florida|california|texas|miami|los angeles|chicago|boston|philadelphia|baltimore|atlanta|vegas/i,
+  ABROAD=/הולנד|אמסטרדם|צרפת|פריז|אנגליה|לונדון|מנצ[׳']סטר|בלגיה|אנטוורפן|גרמניה|ברלין|קנדה|טורונטו|מונטריאול|שווי?יץ|ציריך|אוסטריה|וינה|איטליה|רומא|מילאנו|ספרד|מדריד|ברצלונה|רוסיה|מוסקבה|אוקראינה|אוסטרליה|מלבורן|סידני|דרום אפריקה|ארגנטינה|ברזיל|מקסיקו|פנמה|יוון|קפריסין|הונגריה|בודפשט|פולין|תאילנד|דובאי/;
+/* עיר שנכתבה בעברית ואינה ברשימת חו״ל נחשבת ישראל, כדי שלא נפספס אף יישוב */
+function region(c){c=String(c||'').trim();return IL.test(c)?'ישראל':US.test(c)?'ארה״ב':(!ABROAD.test(c)&&/[א-ת]/.test(c))?'ישראל':c}
 function has(list,v){return String(list||'').split(/,\s*/).indexOf(String(v||''))>-1}
 function on(v){return v==='on'||v===true}
 function score(a,b){var s=0,why=[];
