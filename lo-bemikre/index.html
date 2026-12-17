@@ -169,6 +169,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 document.getElementById('realList').innerHTML=D.real.map(function(r){return '<div class="story"><span class="badge">סיפור אמיתי</span><h4>'+esc(r.t)+'</h4><p>'+esc(r.x)+'</p><div class="who">על פי עדות שפורסמה'+(r.src?' ב'+(/^[א-ת]/.test(r.src)?'':'-')+esc(r.src):'')+'</div></div>'}).join('');
 document.getElementById('readList').innerHTML=D.srcs.map(function(r,i){return '<details class="read"><summary><div class="n">'+(i+1)+'</div><div><b>'+esc(r.t)+'</b><small>'+esc(r.s)+' · דקה קריאה</small></div></summary><div class="body">'+esc(r.x)+'<div class="l">'+esc(r.l)+'</div><div class="s">מקור: '+esc(r.s)+'</div></div></details>'}).join('');
 document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth'})}});
+function viaMail(b){var txt=b.story+'\n\n'+(b.name?'שם: '+b.name+'\n':'')+(b.city?'עיר: '+b.city+'\n':'')+(b.contact?'יצירת קשר: '+b.contact+'\n':'')+'פרסום: '+(b.publish=='anon'?'בעילום שם':'עם השם הפרטי')+'\nאישור פרסום: כן';
+ msg.textContent='פותח את המייל לשליחת הסיפור...';
+ location.href='mailto:ayala@netivotny.org?subject='+encodeURIComponent('סיפור ל"לא במקרה"')+'&body='+encodeURIComponent(txt);}
 var M=document.getElementById('modal'),msg=document.getElementById('msg');
 document.getElementById('open').onclick=function(){M.classList.add('on')};
 document.getElementById('close').onclick=function(){M.classList.remove('on')};
@@ -179,7 +182,7 @@ document.getElementById('send').onclick=function(){
  var body={action:'addStory',story:st,name:document.getElementById('sName').value.trim(),city:document.getElementById('sCity').value.trim(),contact:document.getElementById('sContact').value.trim(),publish:document.querySelector('input[name=pub]:checked').value,lang:'he'};
  msg.textContent='שולח...';
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
-  if(d&&d.ok){msg.textContent='תודה רבה! הסיפור הגיע אלינו 🙏';document.getElementById('sStory').value=''}else{msg.textContent='משהו השתבש. אפשר לנסות שוב בעוד רגע.'}
- }).catch(function(){msg.textContent='משהו השתבש. אפשר לנסות שוב בעוד רגע.'});
+  if(d&&d.ok){msg.textContent='תודה רבה! הסיפור הגיע אלינו 🙏';document.getElementById('sStory').value=''}else{viaMail(body)}
+ }).catch(function(){viaMail(body)});
 };
 </script></body></html>
