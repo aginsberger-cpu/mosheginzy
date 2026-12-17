@@ -184,7 +184,7 @@ function en(v){return String(v||'').split(/,\s*/).map(function(x){return EN[x]||
 function anonEn(p){return [p.age,p.city,en(p.hashkafa),p.work,en(p.marital)].filter(Boolean).join(', ')+(p.values?'. Important to them: '+en(p.values):'')}
 function waMsg(to,other,token){if(isEn(to))return 'Hi '+to.first+', this is Mosh Tov 💍\nWe have a suggestion that looks like a good fit:\n'+anonEn(other)+'\nWould you like to hear more?\nReply with one tap: '+ANSWER+token+'&lang=en';
   return 'שלום '+to.first+', כאן Mosh Tov 💍\nיש לנו הצעה שנראית לנו מתאימה:\n'+anon(other)+'\nמעוניין/ת לשמוע עוד?\nלתשובה בלחיצה: '+ANSWER+token}
-function waLink(p,text){var n=String(p.phone||'').replace(/\D/g,'');if(n.length===10&&n[0]==='0')n='972'+n.slice(1);else if(n.length===10)n='1'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
+function waLink(p,text){var n=String(p.phone||'').replace(/\D/g,'');n=n.replace(/^00/,'').replace(/^9720/,'972');if(n.length===10&&n[0]==='0')n='972'+n.slice(1);else if(n.length===9&&n[0]==='5')n='972'+n;/* הגיליון מוחק את ה-0 בהתחלה */else if(n.length===10)n='1'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
 function cmp(ai,bi){var a=byId(ai),b=byId(bi),r=score(a,b),x=findProp(ai,bi);
   var ageOk=+b.age>=+a.ageFrom&&+b.age<=+a.ageTo&&+a.age>=+b.ageFrom&&+a.age<=+b.ageTo,hOk=has(a.lookH,b.hashkafa)&&has(b.lookH,a.hashkafa),pOk=region(a.city)===region(b.city);
   var h='<button class="close" onclick="shut()">×</button><h2>השוואה · '+r.s+'%</h2><div class="cmp"><div class="h">'+esc(a.first+' '+a.last)+'</div><div class="k"></div><div class="h" style="text-align:left">'+esc(b.first+' '+b.last)+'</div>'
