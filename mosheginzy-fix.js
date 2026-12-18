@@ -119,6 +119,7 @@ function mgAddMsg(txt, who) {
     (who === 'bot'
       ? 'background:rgba(212,175,55,0.08);color:#e8e0d0;border:1px solid rgba(212,175,55,0.12);border-top-right-radius:4px;'
       : 'background:rgba(212,175,55,0.18);color:#e8e0d0;border-top-left-radius:4px;');
+  b.dir = 'auto';
   b.textContent = txt;
   row.appendChild(b);
   w.appendChild(row);
@@ -274,7 +275,8 @@ function mgSend() {
   var inp = document.getElementById('mg-inp');
   var txt = inp ? inp.value.trim() : '';
   if (!txt || mgSending) return;
-  if (!mgUserName) { mgPendingMessage = txt; mgSaveName(); return; }
+  if (!mgUserName && !window.MG_GUEST) { mgPendingMessage = txt; mgSaveName(); return; }
+  var gq = document.querySelector('#mg-msgs .mgq'); if (gq) gq.remove();
 
   inp.value = '';
   inp.style.height = 'auto';
@@ -330,6 +332,7 @@ function mgSend() {
       var newH = h + (h ? '\n' : '') + fullText.substring(0, 200);
       localStorage.setItem('mg-history-' + mgUserName, newH);
       if (finalNoAnswer) mgAddReferralSuggestion(txt, finalIsHalacha);
+      if (window.MG_GUEST && !mgUserName) mgAskName(document.getElementById('mg-msgs'), mgGuestSave);
     } else {
       mgAddMsg('משה לא הצליח לענות — נסו שוב 🙏', 'bot');
     }
@@ -340,9 +343,26 @@ function mgSend() {
   });
 }
 
+// שאלה לפני שם (mosh-guest.js)
+function mgGuestSave(n, g) {
+  mgUserName = n; mgUserGender = g || '';
+  if (!/[?&]new=1\b/.test(location.search)) { localStorage.setItem('mg-user-name', n); localStorage.setItem('mg-user-gender', mgUserGender); }
+  var u = getMekarevUserId(), post = function (p, t) { fetch(MEKAREV_API + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: u, replyText: t }) }).catch(function () {}); };
+  post('/api/identify', n); if (g) post('/api/gender', g);
+  mgAddMsg(document.documentElement.lang === 'en' ? 'Great to meet you, ' + n + '! What else would you like to ask?' : 'נעים מאוד, ' + n + '! על מה עוד נדבר?', 'bot');
+}
+function mgStartGuest() {
+  var ns = document.getElementById('mg-name-screen'); if (ns) ns.style.display = 'none';
+  var wl = document.querySelector('#mg-msgs .mg-welcome'); if (wl) wl.style.display = 'none';
+  mgRevealInput();
+  mgAddMsg(mgGuestHello(), 'bot');
+  mgGuestChips(document.getElementById('mg-msgs'), function (q) { document.getElementById('mg-inp').value = q; mgSend(); });
+}
+
 // Load saved user on page load
 (function() {
   var savedName = localStorage.getItem('mg-user-name');
+  if (window.MG_GUEST && (!savedName || /[?&]new=1\b/.test(location.search))) { setTimeout(mgStartGuest, 500); return; }
   if (savedName) {
     mgUserName = savedName;
     mgUserGender = localStorage.getItem('mg-user-gender') || '';

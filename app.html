@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <script src="askmosh-migrate.js"></script>
+<script src="/mosh-guest.js"></script>
 <meta charset="UTF-8">
 <link rel="canonical" href="https://askmosh.com/app.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -913,6 +914,7 @@ function setLang(lang){
   [['history-btn','שיחה קודמת','Previous conversation']].forEach(function(x){var b=document.getElementById(x[0]);if(b)b.title=lang==='he'?x[1]:x[2];});
   var TT={'שתף':'Share','בהיר/כהה':'Light/Dark','תפריט':'Menu','סגירה':'Close','Share':'שתף','Light/Dark':'בהיר/כהה','Menu':'תפריט','Close':'סגירה'};
   document.querySelectorAll('.top-bar [title], .top-bar [aria-label], #drawer, #drawer [aria-label]').forEach(function(b){['title','aria-label'].forEach(function(k){var v=b.getAttribute(k);if(!v||!TT[v])return;var isHe=/[\u0590-\u05FF]/.test(v);if((lang==='en')===isHe)b.setAttribute(k,TT[v]);});});
+  if(typeof mgGuestOn!=='undefined'&&mgGuestOn&&!document.querySelector('#chat-msgs .msg-row.user'))guestOpen();
   var lt=document.getElementById('link-tikva');if(lt)lt.href=lang==='en'?'https://tikva.netivotny.org/en/':'https://tikva.netivotny.org';
 }
 
@@ -937,7 +939,8 @@ window.onload=function(){
   setLang(savedLang);
   renderLessons();
   var savedName=localStorage.getItem('mg-app-name');
-  if(savedName){
+  if(window.MG_GUEST&&(!savedName||/[?&]new=1\b/.test(location.search)))startGuest();
+  else if(savedName){
     userName=savedName;userGender=localStorage.getItem('mg-app-gender')||'';
     document.getElementById('name-input').value=savedName;
     if(userGender==='נקבה')document.getElementById('btn-f').classList.add('active');
@@ -946,6 +949,16 @@ window.onload=function(){
   }
 };
 
+/* שאלה לפני שם (mosh-guest.js) */
+var mgGuestOn=false;
+function sheetName(){return userName||('אורח-'+String(getMekarevUserId()).slice(-6));}
+function guestOpen(){var w=document.getElementById('chat-msgs');w.innerHTML='';addMsg(mgGuestHello(),'bot');mgGuestChips(w,function(q){document.getElementById('chat-input').value=q;sendMsg();});document.getElementById('screen-chat').scrollTop=0;}
+function startGuest(){mgGuestOn=true;document.getElementById('name-panel').style.display='none';document.getElementById('chat-input-bar').classList.remove('hidden');guestOpen();}
+function guestSave(n,g){mgGuestOn=false;userName=n;userGender=g||'';
+  if(!/[?&]new=1\b/.test(location.search)){localStorage.setItem('mg-app-name',n);localStorage.setItem('mg-app-gender',userGender);}
+  var u=getMekarevUserId(),post=function(p,t){fetch(MEKAREV_API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:u,replyText:t})}).catch(function(){});};
+  post('/api/identify',n);if(g)post('/api/gender',g);
+  addMsg(currentLang==='en'?'Great to meet you, '+n+'! What else would you like to ask?':'נעים מאוד, '+n+'! על מה עוד נדבר?','bot');}
 function setGender(g){userGender=g;document.getElementById('btn-f').classList.toggle('active',g==='נקבה');document.getElementById('btn-m').classList.toggle('active',g==='זכר');}
 function startApp(){
   var n=document.getElementById('name-input').value.trim();
@@ -1097,7 +1110,7 @@ function sendMsg(){
   var micB=document.getElementById('mic-btn');
   var inp=document.getElementById('chat-input');
   var txt=inp.value.trim();if(!txt||isSending)return;
-inp.value='';inp.style.height='40px';isSending=true;addMsg(txt,'user');showTyping();
+inp.value='';inp.style.height='40px';isSending=true;var gq=document.querySelector('#chat-msgs .mgq');if(gq)gq.remove();addMsg(txt,'user');showTyping();
 // מקרב: השאלה נשלחת עכשיו לשרת של מקרב (בדיוק כמו שהאתר/אפליקציית
 // מקרב עצמה שולחת) - במקום ל-Dify. בהזרמה (streaming, /api/chat, בדיוק
 // כמו ב-public/app.js של אתר מקרב) כדי שהתשובה תיכתב על המסך בזמן
@@ -1167,13 +1180,13 @@ fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'applicatio
     if(spokeEarly&&currentAudio){try{currentAudio.stop();}catch(e){}currentAudio=null;}
     var pt=(prayerData&&prayerData.title)||fullText.split('\n')[0].substring(0,80);
     try{var ph=localStorage.getItem('mg-history-'+userName)||'';localStorage.setItem('mg-history-'+userName,ph+(ph?'\n':'')+pt);}catch(e){}
-    fetch(SHEET_URL+'?action=saveHistory&name='+encodeURIComponent(userName)+'&history='+encodeURIComponent('['+pt+']')+'&t='+Date.now()).catch(function(){});
+    fetch(SHEET_URL+'?action=saveHistory&name='+encodeURIComponent(sheetName())+'&history='+encodeURIComponent('['+pt+']')+'&t='+Date.now()).catch(function(){});
     return;
   }
   if(fullText){
     enhanceBotBubbleShareLink(bubbleEl,fullText);
     linkifyBubble(bubbleEl);
-    var h=localStorage.getItem('mg-history-'+userName)||'';var newH=h+(h?'\n':'')+fullText.substring(0,200);localStorage.setItem('mg-history-'+userName,newH);fetch(SHEET_URL+'?action=saveHistory&name='+encodeURIComponent(userName)+'&history='+encodeURIComponent(fullText)+'&t='+Date.now())
+    var h=localStorage.getItem('mg-history-'+userName)||'';var newH=h+(h?'\n':'')+fullText.substring(0,200);localStorage.setItem('mg-history-'+userName,newH);fetch(SHEET_URL+'?action=saveHistory&name='+encodeURIComponent(sheetName())+'&history='+encodeURIComponent(fullText)+'&t='+Date.now())
 .then(function(r){
   return r.text();
 })
@@ -1194,6 +1207,7 @@ fetch(MEKAREV_API+'/api/chat',{method:'POST',headers:{'Content-Type':'applicatio
     if(finalChavruta)addChavrutaSignupCard(finalChavruta);
     if(finalShidduch)addShidduchCard();
     if(finalZmanim)addZmanimBtn();if(finalSaveChat)addSaveChatBtn();
+    if(mgGuestOn)mgAskName(document.getElementById('chat-msgs'),guestSave);
   }else{
     rmTyping();addMsg(currentLang==='en'?'Moshe could not respond — please try again 🙏':'משה לא הצליח לענות — נסה שוב 🙏','bot');
   }
