@@ -10,3 +10,11 @@ a.brand.home,.brand.home{font-family:'Jost','Segoe UI',Arial,sans-serif!importan
 html[lang="en"] .mgx-h1,html[lang="en"] .home-headline h1{font-family:'Playfair Display','Heebo',serif!important;letter-spacing:0}
 html[lang="en"] .am-stack .am-b{font-family:'Jost','Heebo',sans-serif!important}
 html[lang="en"] .qi .pl{left:50%!important}
+/* מצב בהיר: לוגו וטקסטים קריאים */
+body.light .am-ask{color:#A9832B}body.light .am-mosh{color:#0F2236}
+body.light .home-actions .cta-chavruta,body.light .home-actions a.cta-shabbat{color:#5a4410!important;background:#fffaf0!important;border-color:#C9A24A!important}
+body.light .home-actions .cta-chavruta svg,body.light .home-actions .cta-chavruta .mt-en{color:#9A7420!important}
+body.light .bq-lbl,body.light .page-title,body.light .chavruta-title,body.light .thanks-title,body.light .about-name,body.light .form-label,body.light .form-group label,body.light .more-videos-btn,body.light .mini-btn,body.light .bn-item.active,body.light .home-headline h1 span{color:#8A6414!important;text-shadow:none!important}
+body.light .bq-t{color:#5a4410!important;text-shadow:none!important}
+body.light .bn-item.active svg,body.light .mini-btn svg,body.light .more-videos-btn svg{stroke:#8A6414}
+body.light .bq-all,body.light .zm-arr,body.light .back-btn,body.light .explainer-title{color:#8A6414!important;text-shadow:none!important}
