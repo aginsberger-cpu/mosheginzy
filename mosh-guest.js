@@ -1,8 +1,8 @@
 /* שאלה לפני שם: אפשר לשאול את משה מיד, והשם והמגדר נשאלים אחרי התשובה הראשונה (רשות).
-   משמש גם את app.html וגם את דף הבית. כרגע פעיל רק לבדיקה, עם ?new=1 בכתובת. */
+   משמש גם את app.html וגם את דף הבית. עם ?new=1 בכתובת אפשר לבדוק כמשתמש חדש. */
 (function(){
   var TEST=/[?&]new=1\b/.test(location.search);
-  window.MG_GUEST=TEST; /* אחרי אישור: להחליף ל-true */
+  window.MG_GUEST=true; /* פעיל לכולם מ-18.12.2026. לביטול: להחליף ל-TEST */
   if(TEST){ /* בדיקה כמשתמש חדש, בלי לגעת בפרטים השמורים במכשיר */
     var tid='mg-'+Date.now()+'-'+Math.random().toString(36).slice(2);
     document.addEventListener('DOMContentLoaded',function(){window.getMekarevUserId=function(){return tid;};});
