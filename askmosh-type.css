@@ -1,0 +1,11 @@
+/* AskMosh — כתב אחיד לכל העמודים.
+   עברית: Heebo. אנגלית: כותרות Playfair Display, טקסט Jost (כמו הלוגו). טקסט תפילה מנוקד נשאר בכתב ספר. */
+html[lang="en"]{--font:'Jost','Heebo',sans-serif;--font-display:'Playfair Display','Heebo',serif;--font-body:'Jost','Heebo',sans-serif;--sans:'Jost','Heebo',sans-serif;--serif:'Playfair Display','Heebo',serif}
+html[lang="en"] body,html[lang="en"] button,html[lang="en"] input,html[lang="en"] textarea,html[lang="en"] select{font-family:'Jost','Heebo',sans-serif}
+html[lang="en"] h1,html[lang="en"] h2{font-family:'Playfair Display','Heebo',serif}
+/* הלוגו זהה בכל העמודים */
+a.brand.home,.brand.home{font-family:'Jost','Segoe UI',Arial,sans-serif!important;font-weight:500!important;font-size:22px!important;letter-spacing:0!important;color:#F4F1EA!important;line-height:1}
+.brand.home b{font-family:'Playfair Display',Georgia,serif!important;font-weight:700;color:#D4AF5E!important;margin-right:.05em}
+.brand.home .o::after{top:.125em!important;width:.17em!important;height:.17em!important;background:#D7372F!important}
+html[lang="en"] .mgx-h1,html[lang="en"] .home-headline h1{font-family:'Playfair Display','Heebo',serif!important;letter-spacing:0}
+html[lang="en"] .am-stack .am-b{font-family:'Jost','Heebo',sans-serif!important}

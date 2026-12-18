@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="stylesheet" href="askmosh-brand.css">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07121F;--card:rgba(14,32,52,.72);--line:rgba(212,175,94,.28);--gold:#D4AF5E;--gold2:#F3D27A;--ink:#F4F1EA;--muted:#A9B4C2;--field:rgba(7,18,31,.65)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -83,7 +83,7 @@ var st=document.createElement('style');st.textContent='body{text-align:left}.lbl
 function walk(n){if(n.nodeType===3){var t=n.nodeValue.trim();if(t&&D[t]!==undefined)n.nodeValue=n.nodeValue.replace(t,D[t]);return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.placeholder&&D[n.placeholder]!==undefined)n.placeholder=D[n.placeholder];for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
 document.addEventListener('DOMContentLoaded',function(){walk(document.body);var b=document.querySelector('.back');if(b)b.textContent='Back'})})();
 </script>
-</head>
+<link rel="stylesheet" href="/askmosh-type.css"></head>
 <body>
 <header class="top">
   <span class="am-logo" dir="ltr"><span class="am-ask">Ask</span><span class="am-mosh">M<span class="am-o">o</span>sh</span></span>

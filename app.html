@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://askmosh.com/askmosh-icon-192.png">
 <meta property="og:url" content="https://askmosh.com/app.html">
 <meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
@@ -23,7 +23,7 @@
   --bg:#141210;--card:#1e1b17;--card2:#252118;
   --border:rgba(212,168,67,0.25);--border2:rgba(212,168,67,0.45);
   --txt:#f0e8d8;--muted:#9a8a72;
-  --font:'Heebo',sans-serif;--font-display:'Cormorant Garamond','Heebo',sans-serif;
+  --font:'Heebo',sans-serif;--font-display:'Heebo',sans-serif;
 --nav-h:64px;--top-bar:50px;--safe-top:env(safe-area-inset-top, 0px);
 }
 /* LIGHT MODE */
@@ -317,7 +317,7 @@ body.light .page-header{background:rgba(245,240,232,0.97);}
 /* BOTTOM NAV */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(15,15,15,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);border-radius:18px 18px 0 0;display:flex;height:var(--nav-h);padding-bottom:env(safe-area-inset-bottom);}
 body.light .bottom-nav{background:rgba(245,240,232,0.97);}
-.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:.58rem;font-weight:500;cursor:pointer;border:none;background:none;font-family:var(--font);transition:color .2s;text-decoration:none;}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:.69rem;font-weight:500;cursor:pointer;border:none;background:none;font-family:var(--font);transition:color .2s;text-decoration:none;}
 .bn-item.active{color:#E8C040;}
 .bn-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
@@ -350,7 +350,7 @@ body:not(.light) .top-bar{background:linear-gradient(180deg,rgba(8,20,31,.98),rg
 body:not(.light) .bottom-nav,body:not(.light) .chat-input-bar,body:not(.light) .page-header{background:rgba(8,20,31,.97);}
 body:not(.light) .msg-bubble.user{background:linear-gradient(135deg,rgba(200,162,74,.22),rgba(200,162,74,.14));border-color:rgba(200,162,74,.35);}
 
-.home-headline h1{font-family:'Cormorant Garamond','Heebo',sans-serif!important;font-weight:300;}
+.home-headline h1{font-family:var(--font-display)!important;font-weight:300;}
 html[lang="he"] .bq-lbl,html[lang="he"] .page-title,html[lang="he"] .chavruta-title,html[lang="he"] .about-name,html[lang="he"] .dr-t,html[lang="he"] .sh-t{font-weight:400}
 /* ══ NEW HOME (Oct 2026) ══ */
 .bq-row{justify-content:flex-start}
@@ -410,7 +410,7 @@ body.light .src-chip b{color:#5a4410}
 /* link to the daily zmanim page, under the Shabbat strip */
 .zm-link{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:calc(100% - 2.4rem);margin:.55rem auto 0;padding:6px 16px;border-radius:999px;border:1px solid transparent;
   background-image:linear-gradient(rgba(14,32,52,.96),rgba(14,32,52,.96)),linear-gradient(120deg,#F5DC8C,#B8862E 45%,#F0D894);background-origin:border-box;background-clip:padding-box,border-box;
-  color:#F5E6B8;font-family:'Heebo',var(--font);font-size:.82rem;font-weight:600;letter-spacing:.01em;text-decoration:none;box-shadow:0 4px 14px rgba(232,196,104,.12)}
+  color:#F5E6B8;font-family:var(--font);font-size:.82rem;font-weight:600;letter-spacing:.01em;text-decoration:none;box-shadow:0 4px 14px rgba(232,196,104,.12)}
 .zm-link svg{color:#E8C468;flex:none}.zm-link .zm-arr{color:#E8C468;font-size:1rem;line-height:1}
 html[dir="ltr"] .zm-link .zm-arr{transform:scaleX(-1)}
 body.light .zm-link{background-image:linear-gradient(#fffaf0,#fffaf0),linear-gradient(120deg,#E8C468,#B8862E 45%,#E8C468);color:#5a4410}
@@ -442,7 +442,7 @@ html[dir="ltr"] .cm-arr{transform:scaleX(-1)}
 #cm-sheet .cm-grab{width:44px;height:4px;border-radius:4px;background:rgba(232,196,104,.45);margin:0 auto 14px}
 #cm-sheet .cm-hd{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px}
 #cm-sheet .cm-hd .cm-dot{width:52px;height:52px}
-#cm-sheet .cm-t{text-align:center;font-family:'Frank Ruhl Libre',var(--font-display);font-size:1.3rem;color:#E8C468}
+#cm-sheet .cm-t{text-align:center;font-family:var(--font-display,'Heebo'),sans-serif;font-size:1.3rem;color:#E8C468}
 #cm-sheet .cm-s{text-align:center;font-size:.84rem;color:#9a8a72}
 #cm-sheet .cm-l{display:block;font-size:.8rem;color:#E8C468;margin:14px 2px 8px;letter-spacing:.2px}
 .cm-cities{display:flex;flex-wrap:wrap;gap:8px}
@@ -488,7 +488,7 @@ function gtag(){dataLayer.push(arguments);}
 /* חלון הסרטון בעיצוב AskMosh (אוקטובר 2026) - CSS בלבד */
 #video-popup{background:radial-gradient(120% 60% at 50% 0%,#16304F 0%,#0B1A2C 60%,#081424 100%)!important}
 .vpop-topbar{background:transparent!important;gap:12px;border-bottom:1px solid rgba(212,175,94,.25)}
-.vpop-title{flex:1;min-width:0;color:#F0D894!important;font-family:'Frank Ruhl Libre',var(--font-display),serif!important;font-size:1.15rem!important;font-weight:700;text-shadow:0 0 10px rgba(232,192,64,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.vpop-title{flex:1;min-width:0;color:#F0D894!important;font-family:var(--font-display,'Heebo'),sans-serif!important;font-size:1.15rem!important;font-weight:700;text-shadow:0 0 10px rgba(232,192,64,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 #video-popup .vpop-close{background:rgba(11,26,44,.6)!important;color:#E8C468!important;border:1.5px solid rgba(232,196,104,.7)!important;box-shadow:0 0 14px rgba(232,192,64,.25);font-size:18px!important;width:40px!important;height:40px!important}
 .vpop-frame{flex:1;width:auto;max-width:460px;max-height:none!important;margin:16px auto calc(20px + env(safe-area-inset-bottom,0px))!important;align-self:stretch;width:calc(100% - 32px);border-radius:18px;border:1.5px solid rgba(212,168,67,.55);box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 26px rgba(212,168,67,.18);background:#06101C!important}
 @media(min-width:700px){.vpop-frame{max-width:900px}}
@@ -530,7 +530,7 @@ body.light .lesson-tag{color:#9A7420!important}
 body.light .home-actions .cta-moshtov{background-image:linear-gradient(#fff,#fff),linear-gradient(120deg,#E8C468,#B8862E)!important;color:#5a4410!important}
 body.light .home-actions .cta-moshtov .mt-en,body.light .home-actions .cta-moshtov svg{color:#A9832B}
 </style>
-</head>
+<link rel="stylesheet" href="/askmosh-type.css"></head>
   <!-- Facebook Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -557,7 +557,7 @@ fbq('track','PageView',{content_category:platform});
   <div class="shabbat-strip" id="shabbat-strip"></div>
   <a class="zm-link" href="zmanim/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-he="לכל זמני היום" data-en="All daily zmanim">לכל זמני היום</span><span class="zm-arr" aria-hidden="true">‹</span></a>
   <div class="home-photo-wrap">
-    <img src="%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%9E%D7%A6%D7%95%D7%99%D7%A0%D7%AA%20%D7%9E%D7%A9%D7%94%20%D7%92%D7%99%D7%A0%D7%96%D7%99.png" alt="משה גינזי"
+    <img src="moshe-hero.jpg" alt="משה גינזי"
       onerror="this.style.display='none'" />
     <div class="home-photo-overlay"></div>
   </div>
@@ -585,11 +585,11 @@ fbq('track','PageView',{content_category:platform});
      </button>
      <a class="cta-chavruta cta-shabbat cta-moshtov" href="shidduchim.html">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.6h6l2.4 3-5.4 5-5.4-5z"/><path d="M6.6 5.6h10.8"/><path d="M10.6 5.6L12 10.6l1.4-5"/><circle cx="12" cy="15.8" r="5.3"/></svg>
-      <span><b class="mt-en" dir="ltr">Mosh Tov</b> <span data-he="· שידוכים אישיים" data-en="· Personal matchmaking">· שידוכים אישיים</span></span><i class="mt-new" data-he="חדש" data-en="New">חדש</i>
+      <span><b class="mt-en" dir="ltr">Mosh Tov</b> <span data-he="· שידוכים אישיים" data-en="· Matchmaking">· שידוכים אישיים</span></span><i class="mt-new" data-he="חדש" data-en="New">חדש</i>
      </a>
      <a class="cta-chavruta cta-shabbat" href="beyachad/">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>
-      <span data-he="ביחד — כלים לזוגיות טובה" data-en="Together — Tools for a Great Relationship">ביחד — כלים לזוגיות טובה</span>
+      <span data-he="ביחד — כלים לזוגיות טובה" data-en="Together — Relationship Tools">ביחד — כלים לזוגיות טובה</span>
      </a>
      <a class="cta-chavruta cta-shabbat" href="lo-bemikre/">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>
@@ -601,7 +601,7 @@ fbq('track','PageView',{content_category:platform});
      </a>
      <a class="cta-chavruta cta-shabbat" href="stories/">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v14c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v14"/></svg>
-      <span data-he="סיפורים עם נשמה — סיפורי צדיקים" data-en="Stories with Soul — Tales of the Righteous">סיפורים עם נשמה — סיפורי צדיקים</span>
+      <span data-he="סיפורים עם נשמה — סיפורי צדיקים" data-en="Stories with Soul — Moving Tales">סיפורים עם נשמה — סיפורי צדיקים</span>
      </a>
      <button class="cm-card" onclick="openCommunity('home')"><span class="cm-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14223a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><span class="cm-txt"><b data-he="התחבר לקהילה באזור שלך" data-en="Connect with a community near you">התחבר לקהילה באזור שלך</b><small data-he="לימוד ושיחה עם אנשים קרובים אליך" data-en="Learn and talk with people near you">לימוד ושיחה עם אנשים קרובים אליך</small></span><span class="cm-arr" aria-hidden="true">‹</span></button>
     <div class="bq-lbl" data-he="שאלות גדולות" data-en="Big Questions">שאלות גדולות</div>
@@ -638,7 +638,7 @@ updateMuteBtn();
     <div class="chat-avatar-wrap">
       <div class="chat-avatar-ring">
         <div class="chat-avatar-inner">
-          <img src="%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%9E%D7%A6%D7%95%D7%99%D7%A0%D7%AA%20%D7%9E%D7%A9%D7%94%20%D7%92%D7%99%D7%A0%D7%96%D7%99.png" alt="משה גינזי"
+          <img src="moshe-hero.jpg" alt="משה גינזי"
             onerror="this.parentElement.innerHTML='<div class=\'chat-avatar-fallback\'>מ</div>'" />
         </div>
       </div>
@@ -727,7 +727,7 @@ updateMuteBtn();
   </div>
   <div class="about-hero">
     <div class="about-avatar">
-      <img src="%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%9E%D7%A6%D7%95%D7%99%D7%A0%D7%AA%20%D7%9E%D7%A9%D7%94%20%D7%92%D7%99%D7%A0%D7%96%D7%99.png" alt="משה גינזי"
+      <img src="moshe-hero.jpg" alt="משה גינזי"
         onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,var(--gold),var(--gold2))'" />
     </div>
     <div class="about-name" data-he="משה גינזי" data-en="Moshe Ginzy">משה גינזי</div>
@@ -1015,7 +1015,7 @@ function enhanceBotBubbleShareLink(bubbleEl,text){
 var lastUserQ='';/* share: question + answer */function addMsg(txt,who){if(who==='user')lastUserQ=txt;var askedQ=lastUserQ;
   var w=document.getElementById('chat-msgs');
   var row=document.createElement('div');row.className='msg-row '+(who==='user'?'user':'');
- var av=document.createElement('div');av.className='msg-av';if(who==='bot'){av.style.backgroundImage="url('%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%9E%D7%A6%D7%95%D7%99%D7%A0%D7%AA%20%D7%9E%D7%A9%D7%94%20%D7%92%D7%99%D7%A0%D7%96%D7%99.png')";av.style.backgroundSize='cover';av.style.backgroundPosition='center';}else{av.textContent='☺';}
+ var av=document.createElement('div');av.className='msg-av';if(who==='bot'){av.style.backgroundImage="url('moshe-hero.jpg')";av.style.backgroundSize='cover';av.style.backgroundPosition='center';}else{av.textContent='☺';}
   var bubble=document.createElement('div');bubble.className='msg-bubble '+(who==='bot'?'bot':'user');bubble.textContent=txt;
 row.appendChild(av);row.appendChild(bubble);if(who==='bot'){var sb=document.createElement('button');sb.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';sb.style.cssText='background:none;border:none;color:var(--gold);cursor:pointer;padding:4px 8px;flex-shrink:0;';sb.onclick=function(){shareAnswer(bubble.textContent,askedQ);};row.appendChild(sb);}w.appendChild(row);  w.scrollTop=w.scrollHeight;document.getElementById('screen-chat').scrollTop=99999;
   return bubble;
@@ -1023,7 +1023,7 @@ row.appendChild(av);row.appendChild(bubble);if(who==='bot'){var sb=document.crea
 function showTyping(){
   var w=document.getElementById('chat-msgs');
   var row=document.createElement('div');row.className='msg-row';row.id='typing-row';
-var av=document.createElement('div');av.className='msg-av';av.style.backgroundImage="url('%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%9E%D7%A6%D7%95%D7%99%D7%A0%D7%AA%20%D7%9E%D7%A9%D7%94%20%D7%92%D7%99%D7%A0%D7%96%D7%99.png')";av.style.backgroundSize='cover';av.style.backgroundPosition='center';
+var av=document.createElement('div');av.className='msg-av';av.style.backgroundImage="url('moshe-hero.jpg')";av.style.backgroundSize='cover';av.style.backgroundPosition='center';
   var t=document.createElement('div');t.className='typing-dots';t.innerHTML='<span></span><span></span><span></span>';
   row.appendChild(av);row.appendChild(t);w.appendChild(row);document.getElementById('screen-chat').scrollTop=99999;
 }

@@ -13,7 +13,7 @@
   --white:#f0ece2; --pri:#e8e4da; --sec:#9e9a90; --muted:#6b6860;
   --border:rgba(255,255,255,0.07); --ok:#5dba72; --ok-bg:rgba(93,186,114,0.12);
   --err:#d45555; --err-bg:rgba(212,85,85,0.12);
-  --font:'Segoe UI',-apple-system,Arial,sans-serif;
+  --font:'Heebo',sans-serif;
   --r:14px; --rs:10px;
 }
 .light {
@@ -48,7 +48,7 @@ textarea{font-family:var(--font)}
 .tab-btn.active{border-bottom-color:var(--gold)}
 .tab-btn .emoji{font-size:16px;color:var(--muted);display:flex;align-items:center;justify-content:center}
 .tab-btn.active .emoji{color:var(--gold)}
-.tab-btn .label{font-size:10px;font-weight:500;color:var(--muted)}
+.tab-btn .label{font-size:12px;font-weight:500;color:var(--muted)}
 .tab-btn.active .label{font-weight:700;color:var(--gold)}
 .tab-content{padding:16px 14px;display:flex;flex-direction:column;gap:14px;padding-bottom:40px}
 .tab-panel{display:none}.tab-panel.active{display:block}
@@ -132,7 +132,7 @@ textarea{font-family:var(--font)}
 /* BOTTOM NAV */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(15,15,15,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);border-radius:18px 18px 0 0;display:flex;height:64px;padding-bottom:env(safe-area-inset-bottom)}
 .light .bottom-nav{background:rgba(245,240,232,0.97)}
-.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:.58rem;font-weight:500;cursor:pointer;border:none;background:none;font-family:var(--font);transition:color .2s;text-decoration:none}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:.69rem;font-weight:500;cursor:pointer;border:none;background:none;font-family:var(--font);transition:color .2s;text-decoration:none}
 .bn-item.active{color:#E8C040}
 .bn-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .yt-thumb{position:relative;width:100%;padding-bottom:56.25%;overflow:hidden;cursor:pointer;background:#000;border-radius:0 0 var(--r) var(--r)}
@@ -164,7 +164,7 @@ body:not(.light){
 body:not(.light) .bottom-nav{background:rgba(8,20,31,0.97);}
 </style>
 <link rel="stylesheet" href="askmosh-brand.css">
-</head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/askmosh-type.css"></head>
 <body>
   <script>if(/; wv\)/.test(navigator.userAgent)||window.Android){document.body.classList.add('in-app');}</script>
   <script>/* הגיעו מהאתר — מציגים קישור חזרה לאתר ומסתירים את תפריט האפליקציה */if(/[?&]from=site/.test(location.search)&&!document.body.classList.contains('in-app')){document.body.classList.add('from-site');}</script>
@@ -242,7 +242,7 @@ var selectedThread = null;
   var firebaseThreadResponses = {};
 var currentThreadId = null;
 
-var MOSHE_PHOTO = "https://raw.githubusercontent.com/aginsberger-cpu/mosheginzy/main/moshe-photo.jpg";
+var MOSHE_PHOTO = "/moshe-photo-320.jpg";
 document.getElementById("moshePhoto").src = MOSHE_PHOTO;
 
 /* HEBREW DATE */
@@ -376,7 +376,7 @@ var T = {
     forumTitle:"פורום הקהילה", replies:"תגובות", views:"צפיות",
     newTopic:"פתח נושא חדש", back:"חזרה לפורום",
     addOpinion:"הוסף את דעתך...", sendReply:"שלח תגובה",
-    officialAnswer:"תשובה רשמית", reply:"הגב",
+    officialAnswer:"נקודה למחשבה", reply:"הגב",
     mosheResp:"שאלה נפלאה! חז\"ל אומרים שהקב\"ה ברא את העולם כדי להיטיב — וכל שאלה שנשאלת מתוך רצון אמיתי להבין, היא חלק מהתהליך הזה. בואו נלמד יחד.",
     threadMoshe:{
       t1:"הקללות הן לא עונש — הן מראה. התורה מראה לנו את התוצאות הטבעיות של ניתוק מהקדושה. 98 הקללות מלמדות שכל ברכה שיש, יש לה צד שני. המטרה היא לבחור בטוב.",
@@ -386,9 +386,7 @@ var T = {
       t5:"😊 קיבלתי שאלות מדהימות מהקהילה! כל שאלה מלמדת אותי משהו חדש. זה הכוח של לימוד יחד — אף אחד לא יודע הכל.",
       t6:"ברוכים הבאים לכולם! הקהילה הזו נבנתה בשבילכם. כל שאלה, כל מחשבה — הכל חשוב. אל תתביישו לשאול, אל תתביישו לטעות. ביחד נלמד."
     },
-    dailyResp:[
-      
-    ],
+    dailyResp:[],
     cats:["הכל","פרשת השבוע","הלכה","מחשבה","לימוד","קהילה","המלצות"],
     weeklyQuiz:"חידון השבוע", testKnow:"בחן את הידע שלך ביהדות",
     questionsCount:"שאלות", minutes:"דקות", start:"התחל חידון",
@@ -412,52 +410,14 @@ var T = {
       {q:"מי אמר \"הנני\" שלוש פעמים?",opts:["משה רבנו","אברהם אבינו","שמואל הנביא","ישעיהו"],c:1,ex:"אברהם אבינו — לה', לישמעאל, ולמלאך בעקידה."}
     ],
     threads:[
-      {id:"t1",title:"פרשת כי תבוא — למה דווקא 98 קללות?",author:"משה גינזי",replies:34,views:567,last:"לפני שעה",cat:"פרשת השבוע",pinned:true},
-      {id:"t2",title:"שימוש בבינה מלאכותית בשבת — מותר?",author:"נתן ב.",replies:45,views:1203,last:"לפני 3 שעות",cat:"הלכה",pinned:false},
-      {id:"t3",title:"מה ההבדל בין אמונה לביטחון?",author:"מירית כ.",replies:28,views:567,last:"לפני 5 שעות",cat:"מחשבה",pinned:false},
-      {id:"t4",title:"הלכות תשובה — מאיפה מתחילים?",author:"רבקה א.",replies:22,views:445,last:"אתמול",cat:"הלכה",pinned:false},
-      {id:"t5",title:"מה השאלה הכי מפתיעה ששאלתם את משה גינזי?",author:"חנה ג.",replies:38,views:890,last:"לפני יומיים",cat:"קהילה",pinned:false},
-      {id:"t6",title:"הציגו את עצמכם! מאיפה אתם?",author:"משה גינזי",replies:52,views:1450,last:"לפני 3 ימים",cat:"קהילה",pinned:true}
+      {id:"t3",title:"מה ההבדל בין אמונה לביטחון?",cat:"מחשבה"},
+      {id:"t4",title:"הלכות תשובה — מאיפה מתחילים?",cat:"הלכה"},
+      {id:"t2",title:"שימוש בבינה מלאכותית בשבת — מותר?",cat:"הלכה"},
+      {id:"t5",title:"מה השאלה הכי מפתיעה ששאלתם את משה גינזי?",cat:"קהילה"},
+      {id:"t6",title:"הציגו את עצמכם! מאיפה אתם?",cat:"קהילה"}
     ],
-    threadResp:{
-      t1:[
-        {id:1,author:"אבי ש.",init:"אש",text:"98 הקללות מקבילות ל-98 הברכות שבפרשת בחוקותי. הסימטריה הזו מלמדת שמידה כנגד מידה.",votes:31,time:"לפני שעה"},
-        {id:2,author:"רחל כ.",init:"רכ",text:"הרמב\"ן מסביר שהקללות מתארות את חורבן בית שני בדיוק מפתיע.",votes:22,time:"לפני 3 שעות"},
-        {id:3,author:"יצחק מ.",init:"ימ",text:"שמעתי שיעור שהמספר 98 = צח, כמו 'צח ואדום' — רמז לקדושה שמתגלה דווקא מתוך הקושי.",votes:15,time:"לפני 5 שעות"}
-      ],
-      t2:[
-        {id:1,author:"נתן ב.",init:"נב",text:"שאלתי את הרב שלי — אמר שהשימוש עצמו אינו מלאכה, אבל הפעלת המכשיר כן.",votes:45,time:"לפני 3 שעות"},
-        {id:2,author:"מירית כ.",init:"מכ",text:"יש הבדל בין AI שרץ בענן לבין הפעלה ישירה. המציאות הטכנולוגית משנה את ההלכה?",votes:28,time:"לפני 6 שעות"},
-        {id:3,author:"דוד כהן",init:"דכ",text:"הרב עובדיה פסק על מכשירים חשמליים — צריך להקיש משם.",votes:19,time:"לפני 8 שעות"}
-      ],
-      t3:[
-        {id:1,author:"שרה מזרחי",init:"שמ",text:"אמונה זה להאמין שהקב\"ה קיים. ביטחון זה לסמוך עליו גם כשלא מבינים.",votes:35,time:"לפני 5 שעות"},
-        {id:2,author:"חיים ל.",init:"חל",text:"החזון איש מגדיר ביטחון כאמונה שהכל מושגח — לא שהכל יהיה טוב בעינינו.",votes:27,time:"לפני 7 שעות"},
-        {id:3,author:"רבקה א.",init:"רא",text:"אמונה בשכל, ביטחון בלב. זה ההבדל הפשוט.",votes:20,time:"לפני 9 שעות"}
-      ],
-      t4:[
-        {id:1,author:"יוסף לוי",init:"יל",text:"הרמב\"ם מתחיל מהכרת החטא. בלי זה אין תשובה אמיתית.",votes:22,time:"אתמול"},
-        {id:2,author:"דינה פ.",init:"דפ",text:"ספר 'שערי תשובה' לרבנו יונה — הבסיס. מומלץ להתחיל משער הראשון.",votes:18,time:"אתמול"},
-        {id:3,author:"אלי ג.",init:"אג",text:"הצעד הראשון הוא פשוט לעצור ולחשוב. לא צריך ספרים, צריך כנות.",votes:14,time:"אתמול"}
-      ],
-      t5:[
-        {id:1,author:"מיכל ר.",init:"מר",text:"שאלתי אותו על גלגולי נשמות — התשובה שלו הפתיעה אותי לגמרי!",votes:38,time:"לפני יומיים"},
-        {id:2,author:"עמית ק.",init:"עק",text:"אני שאלתי למה הקב\"ה ברא יתושים. התשובה הייתה גאונית 😂",votes:32,time:"לפני יומיים"},
-        {id:3,author:"נועה ש.",init:"נש",text:"שאלתי אם מותר לדבר עם AI על תורה — הוא אמר שכל כלי שמקרב ללימוד מבורך.",votes:25,time:"לפני 3 ימים"}
-      ],
-      t6:[
-        {id:1,author:"אריאל כ.",init:"אכ",text:"שלום! אני מירושלים, מגיע מרקע חילוני ומתחיל ללמוד. שמח להיות כאן!",votes:52,time:"לפני 3 ימים"},
-        {id:2,author:"תמר ב.",init:"תב",text:"היי, אני מנתניה. מכירה את משה גינזי מהיוטיוב. קהילה מדהימה!",votes:41,time:"לפני 4 ימים"},
-        {id:3,author:"יונתן ד.",init:"יד",text:"שלום מניו יורק! עולה חדש בעתיד הקרוב, בינתיים לומד מרחוק.",votes:35,time:"לפני 5 ימים"}
-      ]
-    },
-    leaders:[
-      {r:1,name:"דוד כהן",pts:2450,badge:"תלמיד חכם",streak:28,qz:42,ans:67},
-      {r:2,name:"רחל לוי",pts:2180,badge:"חברותא מצטיינת",streak:21,qz:38,ans:54},
-      {r:3,name:"יוסף אברהם",pts:1920,badge:"שואל נלהב",streak:18,qz:35,ans:41},
-      {r:4,name:"שרה מזרחי",pts:1750,badge:"חכמת נשים",streak:15,qz:29,ans:38},
-      {r:5,name:"משה ישראלי",pts:1580,badge:"לומד יומי",streak:12,qz:24,ans:31}
-    ]
+    threadResp:{},
+    leaders:[]
   },
   en: {
     dir:"ltr", header:"Moshe Ginzy", sub:"Learning Community · Ask · Answer · Grow",
@@ -473,7 +433,7 @@ var T = {
     forumTitle:"Community Forum", replies:"replies", views:"views",
     newTopic:"New Topic", back:"Back to forum",
     addOpinion:"Add your thoughts...", sendReply:"Submit reply",
-    officialAnswer:"Official Answer", reply:"Reply",
+    officialAnswer:"Food for thought", reply:"Reply",
     mosheResp:"Great question! Our Sages teach that God created the world for goodness. Let us learn together.",
     threadMoshe:{
       t1:"The curses are not punishment — they are a mirror. The Torah shows us the natural consequences of disconnecting from holiness. 98 curses teach that every blessing has a flipside. The goal is to choose good.",
@@ -483,9 +443,7 @@ var T = {
       t5:"😊 I've received amazing questions from the community! Every question teaches me something new. That's the power of learning together — nobody knows everything.",
       t6:"Welcome everyone! This community was built for you. Every question, every thought — it all matters. Don't be shy to ask, don't be afraid to make mistakes. Together we learn."
     },
-    dailyResp:[
-    
-    ],
+    dailyResp:[],
     cats:["All","Weekly Parsha","Halacha","Thought","Learning","Community","Recommendations"],
     weeklyQuiz:"Weekly Quiz", testKnow:"Test your Jewish knowledge",
     questionsCount:"questions", minutes:"minutes", start:"Start Quiz",
@@ -509,52 +467,14 @@ var T = {
       {q:"Who said Hineni three times?",opts:["Moses","Abraham","Samuel","Isaiah"],c:1,ex:"Abraham."}
     ],
     threads:[
-      {id:"t1",title:"Parshat Ki Tavo — Why 98 curses?",author:"Moshe Ginzy",replies:34,views:567,last:"1 hr ago",cat:"Weekly Parsha",pinned:true},
-      {id:"t2",title:"Using AI on Shabbat — permitted?",author:"Nathan B.",replies:45,views:1203,last:"3 hrs ago",cat:"Halacha",pinned:false},
-      {id:"t3",title:"Faith vs Trust?",author:"Mirit K.",replies:28,views:567,last:"5 hrs ago",cat:"Thought",pinned:false},
-      {id:"t4",title:"Laws of Teshuva — where to begin?",author:"Rivka A.",replies:22,views:445,last:"Yesterday",cat:"Halacha",pinned:false},
-      {id:"t5",title:"Most surprising question you asked Moshe Ginzy?",author:"Chana G.",replies:38,views:890,last:"2 days ago",cat:"Community",pinned:false},
-      {id:"t6",title:"Introduce yourself!",author:"Moshe Ginzy",replies:52,views:1450,last:"3 days ago",cat:"Community",pinned:true}
+      {id:"t3",title:"Faith vs Trust?",cat:"Thought"},
+      {id:"t4",title:"Laws of Teshuva — where to begin?",cat:"Halacha"},
+      {id:"t2",title:"Using AI on Shabbat — permitted?",cat:"Halacha"},
+      {id:"t5",title:"Most surprising question you asked Moshe Ginzy?",cat:"Community"},
+      {id:"t6",title:"Introduce yourself!",cat:"Community"}
     ],
-    threadResp:{
-      t1:[
-        {id:1,author:"Avi S.",init:"AS",text:"The 98 curses parallel the 98 blessings in Bechukotai. This symmetry teaches measure for measure.",votes:31,time:"1 hr ago"},
-        {id:2,author:"Rachel K.",init:"RK",text:"Ramban explains the curses describe the destruction of the Second Temple with surprising precision.",votes:22,time:"3 hrs ago"},
-        {id:3,author:"Isaac M.",init:"IM",text:"I heard a shiur that 98 = tzach, as in 'tzach v'adom' — a hint that holiness emerges from hardship.",votes:15,time:"5 hrs ago"}
-      ],
-      t2:[
-        {id:1,author:"Nathan B.",init:"NB",text:"I asked my rabbi — he said the usage itself isn't melacha, but turning on the device is.",votes:45,time:"3 hrs ago"},
-        {id:2,author:"Mirit K.",init:"MK",text:"There's a difference between cloud-based AI and direct activation. Does the technology change the halacha?",votes:28,time:"6 hrs ago"},
-        {id:3,author:"David C.",init:"DC",text:"Rav Ovadia ruled on electric devices — we should derive from there.",votes:19,time:"8 hrs ago"}
-      ],
-      t3:[
-        {id:1,author:"Sarah M.",init:"SM",text:"Emunah is believing God exists. Bitachon is trusting Him even when we don't understand.",votes:35,time:"5 hrs ago"},
-        {id:2,author:"Chaim L.",init:"CL",text:"Chazon Ish defines bitachon as faith that everything is guided — not that everything will feel good.",votes:27,time:"7 hrs ago"},
-        {id:3,author:"Rivka A.",init:"RA",text:"Emunah is in the mind, bitachon in the heart. That's the simple difference.",votes:20,time:"9 hrs ago"}
-      ],
-      t4:[
-        {id:1,author:"Joseph L.",init:"JL",text:"Rambam begins with recognizing the sin. Without that, there's no real teshuva.",votes:22,time:"Yesterday"},
-        {id:2,author:"Dina P.",init:"DP",text:"Sha'arei Teshuva by Rabbeinu Yonah — the foundation. Start with the first gate.",votes:18,time:"Yesterday"},
-        {id:3,author:"Eli G.",init:"EG",text:"The first step is simply to stop and think. No books needed, just honesty.",votes:14,time:"Yesterday"}
-      ],
-      t5:[
-        {id:1,author:"Michal R.",init:"MR",text:"I asked him about gilgul neshamot — his answer completely surprised me!",votes:38,time:"2 days ago"},
-        {id:2,author:"Amit K.",init:"AK",text:"I asked why God created mosquitoes. The answer was brilliant 😂",votes:32,time:"2 days ago"},
-        {id:3,author:"Noa S.",init:"NS",text:"I asked if it's ok to discuss Torah with AI — he said any tool that brings people to learn is blessed.",votes:25,time:"3 days ago"}
-      ],
-      t6:[
-        {id:1,author:"Ariel K.",init:"AK",text:"Hi! I'm from Jerusalem, secular background, just starting to learn. Happy to be here!",votes:52,time:"3 days ago"},
-        {id:2,author:"Tamar B.",init:"TB",text:"Hey, from Netanya. Know Moshe Ginzy from YouTube. Amazing community!",votes:41,time:"4 days ago"},
-        {id:3,author:"Yonatan D.",init:"YD",text:"Hello from New York! Making aliyah soon, learning remotely for now.",votes:35,time:"5 days ago"}
-      ]
-    },
-    leaders:[
-      {r:1,name:"David Cohen",pts:2450,badge:"Torah Scholar",streak:28,qz:42,ans:67},
-      {r:2,name:"Rachel Levy",pts:2180,badge:"Top Partner",streak:21,qz:38,ans:54},
-      {r:3,name:"Joseph Abraham",pts:1920,badge:"Eager Learner",streak:18,qz:35,ans:41},
-      {r:4,name:"Sarah Mizrachi",pts:1750,badge:"Wise Woman",streak:15,qz:29,ans:38},
-      {r:5,name:"Moshe Israeli",pts:1580,badge:"Daily Learner",streak:12,qz:24,ans:31}
-    ]
+    threadResp:{},
+    leaders:[]
   }
 };
 
@@ -726,7 +646,7 @@ function renderQuestion() {
 
   c.innerHTML =
     '<div class="glass glow" style="padding:0;overflow:hidden"><div class="q-top-bar"></div><div style="padding:18px 20px"><div class="q-badges"><span class="badge">' + qDate + '</span><span style="background:var(--border);color:var(--sec);padding:3px 10px;border-radius:16px;font-size:11px">' + qCat + '</span></div><div class="q-title">' + qTitle + '</div><div class="q-body">' + qBody + '</div></div></div>' +
-    '<div class="glass" style="padding:0;overflow:hidden"><button class="vid-toggle" onclick="toggleVideo()"><span>🎬 ' + (showVideo ? s.hideVid : s.watchVid) + '</span><span style="transform:' + (showVideo ? 'rotate(90deg)' : 'none') + ';transition:0.2s;display:inline-block">›</span></button>' + videoHtml + '</div>' +
+    (!videoId ? '' : '<div class="glass" style="padding:0;overflow:hidden"><button class="vid-toggle" onclick="toggleVideo()"><span>🎬 ' + (showVideo ? s.hideVid : s.watchVid) + '</span><span style="transform:' + (showVideo ? 'rotate(90deg)' : 'none') + ';transition:0.2s;display:inline-block">›</span></button>' + videoHtml + '</div>') +
     '<div class="glass"><h3 style="font-size:15px;font-weight:600;color:var(--white);margin-bottom:10px">' + s.whatThink + '</h3><div class="input-area"><textarea id="respInput" rows="3" placeholder="' + s.placeholder + '" dir="' + s.dir + '"></textarea></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><button class="gold-btn" style="width:auto" onclick="submitResponse()">' + s.send + '</button><span id="sentMsg" style="color:var(--ok);font-size:13px;font-weight:500" class="hidden">✓ ' + s.sent + '</span></div></div>' +
    '<div class="responses-header"><span>' + (shownResponses.length || responses.length) + ' ' + s.responses + '</span><span>' + s.sortBy + '</span></div>' +
     (shownResponses.length > 0 ? shownResponses : responses).filter(function(r){ return r && r.text && String(r.text).trim() && r.text !== 'undefined'; }).map(function(r, i) {
@@ -832,11 +752,26 @@ function renderForum() {
   var c = document.getElementById("forumContent");
   c.innerHTML =
     '<h2 style="font-size:18px;font-weight:700;color:var(--white)">' + s.forumTitle + '</h2>' +
-    '<div class="forum-cats">' + s.cats.map(function(cat, i) { return '<button class="cat-btn ' + (forumFilter === i ? 'active' : '') + '" onclick="setForumFilter(' + i + ')">' + cat + '</button>'; }).join('') + '</div>' +
-    '<button class="gold-btn" onclick="alert(\'' + (lang === 'he' ? 'יתווסף בקרוב!' : 'Coming soon!') + '\')">' + s.newTopic + '</button>' +
+    '<div class="forum-cats">' + s.cats.map(function(cat, i) { if (i > 0 && !s.threads.some(function(th) { return th.cat === cat; })) return ''; return '<button class="cat-btn ' + (forumFilter === i ? 'active' : '') + '" onclick="setForumFilter(' + i + ')">' + cat + '</button>'; }).join('') + '</div>' +
+    '<p style="font-size:14px;color:var(--sec);line-height:1.7;margin:-4px 0 2px">' + (lang === 'he' ? 'משה שואל, ואתם עונים. בחרו שאלה וכתבו מה דעתכם.' : 'Moshe asks, you answer. Pick a question and share your thoughts.') + '</p>' +
     threads.map(function(th) {
-      return '<div class="glass thread-card" onclick="openThread(\'' + th.id + '\')"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">' + (th.pinned ? '<span style="font-size:11px;color:var(--gold)">📌</span>' : '') + (th.replies > 30 ? '<span style="font-size:11px">🔥</span>' : '') + '<div class="thread-title">' + th.title + '</div></div><div class="thread-meta"><span class="' + ((th.author === 'משה גינזי' || th.author === 'Moshe Ginzy') ? 'thread-author-mg' : '') + '">' + th.author + '</span> · ' + th.replies + ' ' + s.replies + ' · ' + th.views + ' ' + s.views + ' · ' + th.last + '</div></div>';
+      var n = forumCounts[th.id] || 0;
+      var meta = n > 0 ? (lang === 'he' ? (n === 1 ? 'תגובה אחת' : n + ' תגובות') : (n === 1 ? '1 reply' : n + ' replies')) : (lang === 'he' ? 'היו הראשונים לענות' : 'Be the first to answer');
+      return '<div class="glass thread-card" onclick="openThread(\'' + th.id + '\')"><div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:5px">' + (lang === 'he' ? 'משה שואל' : 'Moshe asks') + '</div><div class="thread-title">' + th.title + '</div><div class="thread-meta" style="margin-top:6px"><span>' + meta + '</span></div></div>';
     }).join('');
+  loadForumCounts();
+}
+
+/* מספר התגובות האמיתי לכל שאלה */
+var forumCounts = {}, forumCountsLoaded = false;
+function loadForumCounts() {
+  if (forumCountsLoaded) return;
+  forumCountsLoaded = true;
+  db.collection("forumReplies").get().then(function(snap) {
+    forumCounts = {};
+    snap.forEach(function(doc) { var id = doc.data().threadId; if (id) forumCounts[id] = (forumCounts[id] || 0) + 1; });
+    if (currentTab === "forum" && !selectedThread) renderForum();
+  }).catch(function(){ forumCountsLoaded = false; });
 }
 
 function setForumFilter(i) { forumFilter = i; renderForum(); }
@@ -851,11 +786,10 @@ function renderThread() {
   if (!th) return;
   var c = document.getElementById("forumContent");
   var fbReplies = firebaseThreadResponses[th.id] || [];
-  var staticReplies = s.threadResp[th.id] || [];
-  var allReplies = fbReplies.length > 0 ? fbReplies : staticReplies;
+  var allReplies = fbReplies;
   c.innerHTML =
     '<button style="font-size:13px;color:var(--gold);font-weight:600" onclick="closeThread()">← ' + s.back + '</button>' +
-    '<div class="glass glow"><div style="display:flex;gap:8px;margin-bottom:10px">' + (th.pinned ? '📌' : '') + '<span class="badge">' + th.cat + '</span></div><h2 style="font-size:18px;font-weight:700;color:var(--white);line-height:1.6;margin-bottom:8px">' + th.title + '</h2><span style="font-size:12px;color:var(--muted)">' + th.author + ' · ' + allReplies.length + ' ' + s.replies + ' · ' + th.views + ' ' + s.views + '</span></div>' +
+    '<div class="glass glow"><div style="display:flex;gap:8px;margin-bottom:10px">' + '' + '<span class="badge">' + th.cat + '</span></div><h2 style="font-size:18px;font-weight:700;color:var(--white);line-height:1.6;margin-bottom:8px">' + th.title + '</h2><span style="font-size:12px;color:var(--muted)">' + (lang === 'he' ? 'משה שואל' : 'Moshe asks') + ' · ' + (allReplies.length ? allReplies.length + ' ' + s.replies : (lang === 'he' ? 'היו הראשונים לענות' : 'Be the first to answer')) + '</span></div>' +
     '<div class="glass"><textarea id="forumReplyInput" rows="2" placeholder="' + s.addOpinion + '" dir="' + s.dir + '" style="width:100%;padding:12px;border-radius:var(--rs);border:1px solid var(--border);font-size:14px;background:var(--input);color:var(--pri);outline:none;line-height:1.7;resize:vertical"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><button class="gold-btn" style="width:auto" onclick="submitForumReply(\'' + th.id + '\')">' + s.sendReply + '</button><span id="forumSentMsg" style="color:var(--ok);font-size:13px;font-weight:500" class="hidden">✓ ' + s.sent + '</span></div></div>' +
     '<div class="glass glow official-card"><div class="of-meta"><img src="' + MOSHE_PHOTO + '" alt="Moshe Ginzy"><span class="of-name">' + (lang === 'he' ? 'משה גינזי' : 'Moshe Ginzy') + '</span><span class="badge">' + s.officialAnswer + '</span></div><div class="of-text">' + (s.threadMoshe[th.id] || s.mosheResp) + '</div></div>' +
     allReplies.map(function(r) {
