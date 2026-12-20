@@ -1010,11 +1010,11 @@ function load(c){
   if(h)html+='<span class="sep">·</span><span>'+(E?'Ends ':'יציאה ')+'<b>'+tm(h)+'</b></span>';
   var pt=p&&(E?p.title:p.hebrew);if(pt&&!(E&&/[א-ת]/.test(pt)))html+='<span class="sep">·</span><span>'+pt+'</span>';
   html+='<span class="chg">'+(E?'Change city':'שינוי עיר')+'</span>';
-  el.innerHTML=html;el.style.display='flex';el.style.opacity='';}).catch(function(){el.style.opacity='';if(picked){el.innerHTML=document.documentElement.lang==='en'?'Couldn’t load the times. Tap to try again':'לא הצלחנו לטעון את הזמנים. לחצו לנסות שוב';el.style.display='flex';}});}
+  el.innerHTML=html;el.style.display='flex';el.style.opacity='';if(picked&&window.mgShabbatCard)mgShabbatCard({city:c[0],a:tm(cn),b:h?tm(h):'',p:pt||'',d:cn.date});}).catch(function(){el.style.opacity='';if(picked&&window.mgShabbatCard)mgShabbatCard({fail:1});if(picked){el.innerHTML=document.documentElement.lang==='en'?'Couldn’t load the times. Tap to try again':'לא הצלחנו לטעון את הזמנים. לחצו לנסות שוב';el.style.display='flex';}});}
 var bg=document.createElement('div');bg.id='sh-bg';var sh=document.createElement('div');sh.id='sh-sheet';
 document.body.appendChild(bg);document.body.appendChild(sh);
 function close(){bg.classList.remove('on');sh.classList.remove('on');}
-var picked=false;function pick(c){save(c);close();picked=true;el.style.opacity=.45;load(c);}
+var picked=false;function pick(c){save(c);picked=true;el.style.opacity=.45;if(window.mgShabbatCard)mgShabbatCard({loading:1});else close();load(c);}
 var h='<div class="sh-t">זמני שבת לפי עיר</div><button class="sh-c loc" data-loc="1">📍 לפי המיקום שלי</button>';
 C.forEach(function(g,gi){h+='<div class="sh-g">'+g[0]+'</div>';g[1].forEach(function(c,ci){h+='<button class="sh-c" data-g="'+gi+'" data-c="'+ci+'">'+c[0]+'</button>';});});
 sh.innerHTML=h;

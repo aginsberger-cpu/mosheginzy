@@ -1915,14 +1915,14 @@ function render(){if(!cur||!data)return;var T=TX[L()],d=data;
   if(h)html+='<span class="sep">·</span><span>'+T.out+' <b>'+t(h)+'</b></span>';
   if(p){var pt=L()==='en'?(p.title||''):(p.hebrew||'');if(pt)html+='<span class="sep">·</span><span>'+pt+'</span>';}
   html+='<span class="chg">'+T.chg+'</span>';
-  el.innerHTML=html;el.style.display='flex';}
+  el.innerHTML=html;el.style.display='flex';if(picked&&window.mgShabbatCard)mgShabbatCard({city:N(cur[0]),a:t(cn),b:h?t(h):'',p:pt||'',d:cn.date});}
 function load(c){cur=c;var my=++reqId;
  var u='https://www.hebcal.com/shabbat?cfg=json&geo=pos&latitude='+c[1]+'&longitude='+c[2]+'&tzid='+encodeURIComponent(c[3])+'&M=on&lg=s&b='+c[4];
- fetch(u).then(function(r){return r.json()}).then(function(d){if(my!==reqId)return;data=d;render();el.style.opacity='';}).catch(function(){if(my!==reqId)return;el.style.opacity='';if(picked){el.innerHTML=L()==='en'?'Couldn’t load the times. Tap to try again':'לא הצלחנו לטעון את הזמנים. לחצו לנסות שוב';el.style.display='flex';}});}
+ fetch(u).then(function(r){return r.json()}).then(function(d){if(my!==reqId)return;data=d;render();el.style.opacity='';}).catch(function(){if(my!==reqId)return;el.style.opacity='';if(picked&&window.mgShabbatCard)mgShabbatCard({fail:1});if(picked){el.innerHTML=L()==='en'?'Couldn’t load the times. Tap to try again':'לא הצלחנו לטעון את הזמנים. לחצו לנסות שוב';el.style.display='flex';}});}
 var bg=document.createElement('div');bg.id='sh-bg';var sh=document.createElement('div');sh.id='sh-sheet';
 document.body.appendChild(bg);document.body.appendChild(sh);
 function close(){bg.classList.remove('on');sh.classList.remove('on');}
-var picked=false;function pick(c){save(c);close();picked=true;el.style.opacity=.45;load(c);}
+var picked=false;function pick(c){save(c);picked=true;el.style.opacity=.45;if(window.mgShabbatCard)mgShabbatCard({loading:1});else close();load(c);}
 function buildSheet(){var T=TX[L()];sh.style.direction=L()==='en'?'ltr':'rtl';sh.style.textAlign=L()==='en'?'left':'right';
  var h='<div class="sh-t">'+T.title+'</div><button class="sh-c loc" data-loc="1" style="text-align:inherit">'+T.loc+'</button>';
  C.forEach(function(g,gi){h+='<div class="sh-g">'+N(g[0])+'</div>';g[1].forEach(function(c,ci){h+='<button class="sh-c" style="text-align:inherit" data-g="'+gi+'" data-c="'+ci+'">'+N(c[0])+'</button>';});});
