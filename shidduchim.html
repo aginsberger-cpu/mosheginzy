@@ -84,11 +84,13 @@ var st=document.createElement('style');st.textContent='body{text-align:left}.lbl
 function walk(n){if(n.nodeType===3){var t=n.nodeValue.trim();if(t&&D[t]!==undefined)n.nodeValue=n.nodeValue.replace(t,D[t]);return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.placeholder&&D[n.placeholder]!==undefined)n.placeholder=D[n.placeholder];for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
 document.addEventListener('DOMContentLoaded',function(){walk(document.body);var b=document.querySelector('.back');if(b)b.textContent='Back'})})();
 </script>
-<link rel="stylesheet" href="/askmosh-type.css"></head>
+<link rel="stylesheet" href="/askmosh-type.css"><script>/* חזרה: מי שהגיע מהאפליקציה חוזר לאפליקציה, ומי שהגיע מהאתר חוזר לאתר */
+function mgHome(){var w=window,a=false;try{a=!!(w.Android||(w.webkit&&w.webkit.messageHandlers&&(w.webkit.messageHandlers.iosMic||w.webkit.messageHandlers.iosPush)))||/\/app(\.html)?([?#]|$)/.test(document.referrer)||/; wv\)/.test(navigator.userAgent);if(a)sessionStorage.setItem('mg-in-app','1');else a=sessionStorage.getItem('mg-in-app')==='1';}catch(e){}return a?'/app.html':'/';}
+document.addEventListener('DOMContentLoaded',function(){var h=mgHome();if(h!=='/')[].forEach.call(document.querySelectorAll('.top a[href="/"]'),function(x){x.href=h})});</script></head>
 <body>
 <header class="top">
   <span class="am-logo" dir="ltr"><span class="am-ask">Ask</span><span class="am-mosh">M<span class="am-o">o</span>sh</span></span>
-  <button class="back" onclick="history.length>1?history.back():location.href='app.html'">חזרה</button>
+  <button class="back" onclick="history.length>1?history.back():location.href=mgHome()">חזרה</button>
 </header>
 
 <main class="wrap">

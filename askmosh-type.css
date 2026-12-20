@@ -18,3 +18,5 @@ body.light .bq-lbl,body.light .page-title,body.light .chavruta-title,body.light 
 body.light .bq-t{color:#5a4410!important;text-shadow:none!important}
 body.light .bn-item.active svg,body.light .mini-btn svg,body.light .more-videos-btn svg{stroke:#8A6414}
 body.light .bq-all,body.light .zm-arr,body.light .back-btn,body.light .explainer-title{color:#8A6414!important;text-shadow:none!important}
+/* כפתור חזרה / לדף הראשי: תמיד בתחילת השורה (ימין בעברית, שמאל באנגלית) */
+.top>.homebtn,.top>.pill,header.top>.back{order:-1}

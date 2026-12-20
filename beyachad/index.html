@@ -95,14 +95,16 @@ html[dir=ltr] .door .arr{transform:scaleX(-1)}
 .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--cream);color:var(--navy);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 @media (min-width:520px){.hero h1{font-size:3.4rem}}
-</style><link rel="stylesheet" href="/askmosh-type.css"></head><body>
+</style><link rel="stylesheet" href="/askmosh-type.css"><script>/* חזרה: מי שהגיע מהאפליקציה חוזר לאפליקציה, ומי שהגיע מהאתר חוזר לאתר */
+function mgHome(){var w=window,a=false;try{a=!!(w.Android||(w.webkit&&w.webkit.messageHandlers&&(w.webkit.messageHandlers.iosMic||w.webkit.messageHandlers.iosPush)))||/\/app(\.html)?([?#]|$)/.test(document.referrer)||/; wv\)/.test(navigator.userAgent);if(a)sessionStorage.setItem('mg-in-app','1');else a=sessionStorage.getItem('mg-in-app')==='1';}catch(e){}return a?'/app.html':'/';}
+document.addEventListener('DOMContentLoaded',function(){var h=mgHome();if(h!=='/')[].forEach.call(document.querySelectorAll('.top a[href="/"]'),function(x){x.href=h})});</script></head><body>
 <div class="wrap">
 
 <!-- ===== HOME ===== -->
 <section class="view on" id="v-home">
  <div class="top">
   <a href="/" aria-label="AskMosh"><span class="am-logo" dir="ltr"><span class="am-ask">Ask</span><span class="am-mosh">M<span class="am-o">o</span>sh</span></span></a>
-  <a class="pill" href="/" data-t="home"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span>חזרה</span></a>
+  <a class="pill" href="/" onclick="location.href=mgHome();return false" data-t="home"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span>חזרה</span></a>
  </div>
  <div class="hero">
   <svg width="104" height="64" viewBox="0 0 104 64" fill="none" aria-hidden="true"><circle cx="38" cy="32" r="24" stroke="#E3C77E" stroke-width="2.4"/><circle cx="66" cy="32" r="24" stroke="#E3C77E" stroke-width="2.4"/></svg>
