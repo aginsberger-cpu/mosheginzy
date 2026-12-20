@@ -63,6 +63,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .empty{color:var(--muted);text-align:center;padding:30px}
 .err{color:#F2A19A;font-size:.85rem;margin-top:8px;min-height:1.2em}
 .load{color:var(--muted);text-align:center;padding:40px}
+input[type=date]{color-scheme:dark}
+.fg{margin:18px 0 8px;font-size:1rem;color:var(--gold2);font-weight:600;display:flex;align-items:center;gap:8px}.fg i{font-style:normal;font-size:.78rem;font-weight:500;background:rgba(212,175,94,.14);color:#E9D9A8;border-radius:999px;padding:2px 9px}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:8px;padding:12px 14px}.fr.now{border-color:rgba(242,194,122,.6);background:rgba(242,194,122,.08)}
+.fr .fi{flex:1;min-width:210px}.fr h4{margin:0;font-size:1rem}.fr .meta{margin:2px 0 0}.fr .st{font-size:.84rem;color:var(--ok);margin-top:3px}.fr .st.late{color:var(--warn)}.fr .st.non{color:var(--muted)}
+.fr .b{text-decoration:none;display:inline-block}.fr .b.w{background:#1FA855;color:#fff;border:0;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.lb{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.form2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -87,7 +93,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
   <p class="sub">ההתאמות הן הצעה בלבד. ההחלטה תמיד שלך.</p>
   <div class="stats" id="stats"></div>
   <div class="bar">
-    <button class="tab on" data-g="board">✨ לוח התאמות</button><button class="tab" data-g="בחור">בחורים</button><button class="tab" data-g="בחורה">בחורות</button>
+    <button class="tab on" data-g="follow">📋 המעקב שלי</button><button class="tab" data-g="board">✨ לוח התאמות</button><button class="tab" data-g="בחור">בחורים</button><button class="tab" data-g="בחורה">בחורות</button>
     <input class="search" id="q" placeholder="חיפוש לפי שם, עיר או סגנון">
     <button class="b add" id="addBtn">+ הוספת מועמד</button>
     <button class="b" id="reload" title="רענון">↻</button>
@@ -100,14 +106,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 <script>
 var API='https://script.google.com/macros/s/AKfycbzxbWAuuEzBgQLv_jgfCqwgD0gWTo2bbCQsEas0pxPpDHoh21c677LajUbjF2V-_YJ_/exec';
 var ANSWER='https://askmosh.com/mt.html?t=';
-var KEY='',P=[],PR=[],G='board',CAP=+(localStorage.getItem('mt-cap')||10);
+var KEY='',P=[],PR=[],G='follow',CAP=+(localStorage.getItem('mt-cap')||10);
 var ACTIVE=['הוצע','הבחור מעוניין','הבחורה מעוניינת','נפגשו','ממשיכים'];
 var FLOW=['הוצע','הבחור מעוניין','הבחורה מעוניינת','נפגשו','ממשיכים','מזל טוב 🎉','לא מתאים'];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function api(o){o.key=KEY;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
 
 /* כניסה */
-function login(k){KEY=k;return api({action:'list'}).then(function(j){if(!j.ok)throw 0;P=j.people||[];PR=j.proposals||[];
+function login(k){KEY=k;return api({action:'list'}).then(function(j){if(!j.ok)throw 0;P=j.people||[];PR=dedupe(j.proposals||[]);
   try{sessionStorage.setItem('mt-k',k)}catch(e){}document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;document.getElementById('logout').hidden=false;render()})}
 document.getElementById('go').onclick=function(){var b=this;b.disabled=true;document.getElementById('lerr').textContent='';
   login(document.getElementById('pw').value).catch(function(){document.getElementById('lerr').textContent='סיסמה שגויה, או שאין חיבור.'}).finally(function(){b.disabled=false})};
@@ -115,6 +121,55 @@ document.getElementById('pw').onkeydown=function(e){if(e.key==='Enter')document.
 document.getElementById('logout').onclick=function(){try{sessionStorage.removeItem('mt-k')}catch(e){}location.reload()};
 document.getElementById('reload').onclick=function(){login(KEY).catch(function(){})};
 try{var k0=sessionStorage.getItem('mt-k');if(k0)login(k0).catch(function(){})}catch(e){}
+
+/* מעקב: נשמר בתחילת ההערה הפנימית, כך: [מעקב: מצב|תאריך|תזכורת|פרט] ואם צריך [וואטסאפ: מספר] */
+var ST={sent:'נשלחה הודעה',reply:'לדבר איתו/ה',talked:'דיברנו',offer:'נשלחה הצעה',pause:'לא עכשיו'};
+function dedupe(L){var m={},o=[];L.forEach(function(x){var k=[x.aId,x.bId].sort().join('|'),i=m[k];if(i==null){m[k]=o.length;o.push(x)}
+  else if(x.answerA||x.answerB||x.stage!=='הוצע')if(!(o[i].answerA||o[i].answerB||o[i].stage!=='הוצע'))o[i]=x});return o}
+function day(n){var d=new Date();d.setDate(d.getDate()+(n||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function ago(s){var n=Math.round((new Date(day()+'T12:00')-new Date(s+'T12:00'))/864e5);return n===0?'היום':n===1?'אתמול':n===2?'לפני יומיים':n>2?'לפני '+n+' ימים':n===-1?'מחר':'ב-'+s.slice(8)+'.'+s.slice(5,7)}
+function trk(p){var s=String(p.internalNote||''),o={k:'',d:'',r:'',x:'',wa:'',note:''},m=s.match(/\[מעקב: ([^|\]]*)\|([^|\]]*)\|([^|\]]*)\|([^\]]*)\]/),w=s.match(/\[וואטסאפ: (\d+)\]/);
+  if(m){for(var k in ST)if(ST[k]===m[1])o.k=k;o.d=m[2];o.r=m[3];o.x=m[4]}if(w)o.wa=w[1];
+  o.note=s.replace(/\[מעקב: [^\]]*\]\s*/,'').replace(/\[וואטסאפ: \d+\]\s*/,'').trim();return o}
+function pack(o){var s='';if(o.k)s+='[מעקב: '+ST[o.k]+'|'+o.d+'|'+o.r+'|'+String(o.x||'').replace(/[\[\]|\n]/g,' ').trim().slice(0,80)+'] ';if(o.wa)s+='[וואטסאפ: '+o.wa+'] ';return (s+o.note).trim()}
+function saveTrk(id,o){var p=byId(id),old=p.internalNote;p.internalNote=pack(o);return api({action:'savePerson',person:{id:id,internalNote:p.internalNote}}).then(function(j){if(!j.ok)throw 0}).catch(function(){p.internalNote=old;render();alert('המעקב של '+p.first+' לא נשמר. נא לנסות שוב.')})}
+function mark(id,k,x,later){var o=trk(byId(id));o.k=k;o.d=day();o.r=k==='sent'||k==='offer'?day(2):'';o.x=x||'';saveTrk(id,o);
+  /* כשלוחצים על קישור לוואטסאפ מחכים רגע, כדי שהקישור ייפתח לפני שהשורה זזה */
+  setTimeout(function(){if(!document.getElementById('ov').classList.contains('on'))render()},later?400:0)}
+function due(o){return !!(o.r&&o.r<=day()&&o.k!=='pause')}
+function proxy(p){return p.forWhom&&p.forWhom!=='עצמי'}
+function digits(v){var n=String(v||'').replace(/\D/g,'');return n.length>=9?n:''}
+function introTo(p){return {phone:proxy(p)&&digits(p.proxyPhone)?p.proxyPhone:p.phone,internalNote:p.internalNote}}
+function introMsg(p,again){var f=String(p.first).trim(),px=proxy(p),n=px?String(p.proxyName||'').trim():f,w=p.gender==='בחורה';
+  if(isEn(p))return 'Hi '+n+', this is Mosh Tov 💍\n'+(again?'Just following up on my message. ':'Thank you for signing '+(px?f+' ':'')+'up with us. ')+'Before we suggest anyone, we would love a short intro call, just a few minutes, to understand what would be a good fit.\nWhen is a good time to talk?';
+  return 'שלום'+(n?' '+n:'')+', כאן Mosh Tov 💍\n'+(again?'רציתי לוודא שההודעה שלנו הגיעה.\n':px?'תודה שרשמת אלינו את '+f+'.\n':'תודה שנרשמת אלינו.\n')+'לפני שנציע '+(px?'הצעה':w?'לך מישהו':'לך מישהי')+', נשמח לשיחת היכרות קצרה, כמה דקות, כדי להבין בדיוק מה מתאים.\nמתי נוח לך לדבר?'}
+function follow(){var q=document.getElementById('q').value.trim(),g={now:[],sent:[],reply:[],talked:[],offer:[],none:[],pause:[]},top={};
+  P.forEach(function(p){top[p.id]=0});
+  P.forEach(function(a){if(a.gender!=='בחור'||!active(a))return;P.forEach(function(b){if(b.gender!=='בחורה'||!active(b))return;var s=score(a,b).s;if(s>top[a.id])top[a.id]=s;if(s>top[b.id])top[b.id]=s})});
+  P.forEach(function(p){if(!active(p)||(q&&[p.first,p.last,p.city,p.hashkafa].join(' ').indexOf(q)<0))return;var o=trk(p);g[due(o)?'now':o.k||'none'].push(p)});
+  ['now','sent','reply','talked','offer'].forEach(function(k){g[k].sort(function(a,b){return trk(a).d<trk(b).d?-1:1})});
+  g.none.sort(function(a,b){return top[b.id]-top[a.id]});
+  var props=PR.filter(function(x){return ACTIVE.indexOf(x.stage)>-1&&byId(x.aId)&&byId(x.bId)});
+  function sec(t,L,lim){if(!L.length)return'';var cut=lim&&!window.ALLN&&!q&&L.length>lim;return '<div class="fg">'+t+' <i>'+L.length+'</i></div>'+(cut?L.slice(0,lim):L).map(function(p){return frow(p,top[p.id])}).join('')+(cut?'<button class="b" style="width:100%" onclick="ALLN=1;render()">להציג את כל ה-'+L.length+'</button>':'')}
+  document.getElementById('list').innerHTML='<div class="card daily"><b>'+(g.now.length?'⏰ '+(g.now.length===1?'אדם אחד מחכה':g.now.length+' אנשים מחכים')+' לטיפול שלך היום':'✓ אין כרגע משהו דחוף')+'</b><div>'+(g.sent.length+g.offer.length)+' מחכים לתשובה · '+g.reply.length+' לדבר איתם · '+g.talked.length+' אפשר להציע להם · '+g.none.length+' עוד לא קיבלו הודעה</div></div>'
+   +sec('⏰ לטפל היום',g.now)+sec('📞 ענו, לדבר איתם',g.reply)+sec('✨ דיברנו, אפשר להציע התאמה',g.talked)+sec('💬 נשלחה הודעה, מחכים לתשובה',g.sent)+sec('💍 נשלחה הצעה, מחכים לתשובה',g.offer)
+   +(props.length&&!q?'<div class="fg">הצעות פעילות <i>'+props.length+'</i></div>'+props.map(function(x){var a=byId(x.aId),b=byId(x.bId);return pairRow(a,b,score(a,b).s,x.stage+(x.answerA||x.answerB?' · '+[x.answerA&&a.first+': '+x.answerA,x.answerB&&b.first+': '+x.answerB].filter(Boolean).join(', '):''))}).join(''):'')
+   +sec('עוד לא נשלחה הודעה',g.none,8)+sec('לא עכשיו',g.pause)}
+function stLine(p){var o=trk(p);if(!o.k)return'';var d=due(o);return '<div class="st'+(d?' late':'')+'">'+esc(ST[o.k]+(o.x?': '+o.x:'')+' · '+ago(o.d))+(d?((o.k==='sent'||o.k==='offer')?' · עדיין בלי תשובה':' · תזכורת להיום'):o.r&&o.k!=='sent'&&o.k!=='offer'&&o.k!=='pause'?' · תזכורת '+ago(o.r):'')+'</div>'}
+function frow(p,s){var o=trk(p),id="'"+p.id+"'",t=introTo(p),can=on(p.wa)&&(o.wa||digits(t.phone)),a='';
+  function wa(l,again){return can?'<a class="b w" target="_blank" rel="noopener" href="'+esc(waLink(t,introMsg(p,again)))+'" onclick="mark('+id+',\'sent\',\'\',1)">'+l+'</a>':'<span class="pill">'+(on(p.wa)?'חסר מספר':'בלי אישור וואטסאפ, רק להתקשר')+'</span>'}
+  function m(k,l,c){return '<button class="b'+(c?' pri':'')+'" onclick="mark('+id+',\''+k+'\')">'+l+'</button>'}
+  if(!o.k)a=wa('שליחת הודעת היכרות');
+  else if(o.k==='sent')a=m('reply','קיבלתי תשובה',1)+m('talked','כבר דיברנו')+(due(o)?wa('תזכורת בוואטסאפ',1):'');
+  else if(o.k==='reply')a=m('talked','דיברנו ✓',1);
+  else if(o.k==='talked')a='<button class="b pri" onclick="match('+id+')">הצע התאמות</button>';
+  return '<div class="card fr'+(due(o)?' now':'')+'"><div class="fi"><h4>'+esc(p.first+' '+p.last)+(s>=55&&(!o.k||o.k==='talked')?' <span class="pill">התאמה '+s+'%</span>':'')+'</h4><div class="meta">'+esc([p.age,p.city].filter(Boolean).join(' · '))+(proxy(p)?' · נרשם/ה ע״י '+esc(p.proxyName):'')+'</div>'+stLine(p)+(o.note?'<div class="meta">📝 '+esc(o.note)+'</div>':'')+'</div><div class="acts">'+a+'<button class="b" onclick="upd('+id+')">עדכון</button></div></div>'}
+function upd(id){var p=byId(id),o=trk(p);window.UK=o.k;open('<button class="close" onclick="shut()">×</button><h2>'+esc(p.first+' '+p.last)+'</h2><p class="hint">איפה זה עומד?</p><div class="chips" id="uk">'+[['','עוד לא פניתי']].concat(Object.keys(ST).map(function(k){return[k,ST[k]]})).map(function(x){return '<button class="tab'+(x[0]===o.k?' on':'')+'" style="padding:7px 13px" onclick="UK=\''+x[0]+'\';this.parentNode.querySelectorAll(\'.tab\').forEach(function(t){t.classList.remove(\'on\')});this.classList.add(\'on\')">'+x[1]+'</button>'}).join('')+'</div>'
+  +'<label class="lb" for="ux">פרט קצר (למשל: לדבר ביום שלישי ב-20:00)</label><input id="ux" maxlength="80" value="'+esc(o.x)+'"><label class="lb" for="ur">להזכיר לי בתאריך (לא חובה)</label><input type="date" id="ur" value="'+esc(o.r)+'">'
+  +'<label class="lb" for="nt">הערה שלי</label><textarea id="nt" maxlength="440" style="min-height:80px">'+esc(o.note)+'</textarea><label class="lb" for="uw">מספר וואטסאפ אחר, אם שונה מהטופס</label><input id="uw" inputmode="tel" dir="ltr" value="'+esc(o.wa)+'">'
+  +'<div style="margin-top:14px;display:flex;gap:8px"><button class="b pri" onclick="updSave(\''+id+'\')">שמירה</button><button class="b" onclick="shut()">ביטול</button></div>')}
+function updSave(id){var o=trk(byId(id)),v=function(i){return document.getElementById(i).value.trim()},r=v('ur');if(UK!==o.k){o.d=day();if(!r||r===o.r)r=UK==='sent'||UK==='offer'?day(2):r===o.r?'':r}
+  o.k=UK;o.x=v('ux');o.r=r;o.note=v('nt');o.wa=digits(v('uw'));saveTrk(id,o);shut()}
 
 /* התאמה */
 var IL=/ירושלים|תל[ -]אביב|חיפה|ישראל|בני[ -]ברק|מודיעין|באר[ -]שבע|נתניה|רמת[ -]גן|פתח[ -]תקו|israel|jerusalem|tel[ -]?aviv|haifa|netanya|bnei brak|beit shemesh|ashdod|raanana|ra'anana|modiin/i,
@@ -153,14 +208,14 @@ function bestPairs(){var men=P.filter(function(p){return p.gender==='בחור'&&
 /* תצוגה */
 function stats(){var m=P.filter(function(p){return p.gender==='בחור'}).length;
   document.getElementById('stats').innerHTML='<div class="card stat"><b>'+P.length+'</b><span>נרשמים</span></div><div class="card stat"><b>'+m+'</b><span>בחורים</span></div><div class="card stat"><b>'+(P.length-m)+'</b><span>בחורות</span></div><div class="card stat"><b>'+P.filter(isNew).length+'</b><span>חדשים השבוע</span></div>'}
-function render(){stats();if(G==='board')return board();
+function render(){stats();if(G==='board')return board();if(G==='follow')return follow();
   var q=document.getElementById('q').value.trim(),L=P.filter(function(p){return p.gender===G&&(!q||[p.first,p.last,p.city,p.hashkafa].join(' ').indexOf(q)>-1)});
   document.getElementById('list').innerHTML=L.length?'<div class="grid">'+L.map(card).join('')+'</div>':'<div class="empty">אין עדיין נרשמים כאן.</div>'}
 function card(p){var h=propsOf(p.id);
   return '<div class="card p"><h3>'+esc(p.first+' '+p.last)+(isNew(p)?'<span class="pill new">חדש</span>':'<span class="pill">'+esc(p.marital||'')+'</span>')+'</h3>'
    +'<div class="meta">'+[p.age,p.city,p.hashkafa,p.work,p.marital,p.kids&&p.kids!=='אין'?'ילדים: '+p.kids:'',isEn(p)?'🇺🇸 English':''].filter(Boolean).map(esc).join(' · ')+(p.forWhom&&p.forWhom!=='עצמי'?'<br>נרשם/ה ע״י '+esc(p.proxyName)+' ('+esc(p.forWhom)+')':'')+'</div>'
    +'<div class="look"><b>מחפש/ת:</b> '+esc([p.ageFrom&&('גיל '+p.ageFrom+'–'+p.ageTo),p.lookH,p.lookPlace,p.goal].filter(Boolean).join(', '))+(p.values?'<br><b>חשוב:</b> '+esc(p.values):'')+'</div>'
-   +(p.internalNote?'<div class="inote">הערה פנימית: '+esc(p.internalNote)+'</div>':'')
+   +stLine(p)+(trk(p).note?'<div class="inote">הערה פנימית: '+esc(trk(p).note)+'</div>':'')
    +(h.length?'<div class="hist"><b>היסטוריית הצעות</b>'+h.map(function(x){var o=byId(x.aId===p.id?x.bId:x.aId)||{first:'?',last:''};return '<div>• <b>'+esc(o.first+' '+o.last)+'</b>: '+esc(x.stage)+' ('+new Date(x.updated||x.ts).toLocaleDateString('he-IL')+')'+(x.reason?'. <i>'+esc(x.reason)+'</i>':'')+'</div>'}).join('')+'</div>':'')
    +'<div class="acts"><button class="b pri" onclick="match(\''+p.id+'\')">הצע התאמות</button><button class="b" onclick="full(\''+p.id+'\')">פרטים מלאים</button><button class="b" onclick="note(\''+p.id+'\')">הערה</button></div></div>'}
 function board(){var pr=bestPairs(),m=P.filter(function(p){return p.gender==='בחור'}).length,w=P.length-m;
@@ -184,7 +239,7 @@ function en(v){return String(v||'').split(/,\s*/).map(function(x){return EN[x]||
 function anonEn(p){return [p.age,p.city,en(p.hashkafa),p.work,en(p.marital)].filter(Boolean).join(', ')+(p.values?'. Important to them: '+en(p.values):'')}
 function waMsg(to,other,token){if(isEn(to))return 'Hi '+to.first+', this is Mosh Tov 💍\nWe have a suggestion that looks like a good fit:\n'+anonEn(other)+'\nWould you like to hear more?\nReply with one tap: '+ANSWER+token+'&lang=en';
   return 'שלום '+to.first+', כאן Mosh Tov 💍\nיש לנו הצעה שנראית לנו מתאימה:\n'+anon(other)+'\nמעוניין/ת לשמוע עוד?\nלתשובה בלחיצה: '+ANSWER+token}
-function waLink(p,text){var n=String(p.phone||'').replace(/\D/g,'');n=n.replace(/^00/,'').replace(/^9720/,'972');if(n.length===10&&n[0]==='0')n='972'+n.slice(1);else if(n.length===9&&n[0]==='5')n='972'+n;/* הגיליון מוחק את ה-0 בהתחלה */else if(n.length===10)n='1'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
+function waLink(p,text){var n=String(trk(p).wa||p.phone||'').replace(/\D/g,'');n=n.replace(/^00/,'').replace(/^9720/,'972');if(n.length===10&&n[0]==='0')n='972'+n.slice(1);else if(n.length===9&&n[0]==='5')n='972'+n;/* הגיליון מוחק את ה-0 בהתחלה */else if(n.length===10)n='1'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
 function cmp(ai,bi){var a=byId(ai),b=byId(bi),r=score(a,b),x=findProp(ai,bi);
   var ageOk=+b.age>=+a.ageFrom&&+b.age<=+a.ageTo&&+a.age>=+b.ageFrom&&+a.age<=+b.ageTo,hOk=has(a.lookH,b.hashkafa)&&has(b.lookH,a.hashkafa),pOk=region(a.city)===region(b.city);
   var h='<button class="close" onclick="shut()">×</button><h2>השוואה · '+r.s+'%</h2><div class="cmp"><div class="h">'+esc(a.first+' '+a.last)+'</div><div class="k"></div><div class="h" style="text-align:left">'+esc(b.first+' '+b.last)+'</div>'
@@ -193,18 +248,18 @@ function cmp(ai,bi){var a=byId(ai),b=byId(bi),r=score(a,b),x=findProp(ai,bi);
    +row('מצב',a.marital+(a.kids&&a.kids!=='אין'?', ילדים '+a.kids:''),b.marital+(b.kids&&b.kids!=='אין'?', ילדים '+b.kids:''),true)+row('עיסוק',a.work||'-',b.work||'-',true)+'</div>'
    +'<ul class="why">'+r.why.map(function(w){return '<li class="'+w[0]+'">'+esc(w[1])+'</li>'}).join('')+'</ul>'
    +((a.about||b.about)?'<p class="hint" style="margin-top:10px">במילים שלהם:<br>'+(a.about?'<b>'+esc(a.first)+':</b> '+esc(a.about)+'<br>':'')+(b.about?'<b>'+esc(b.first)+':</b> '+esc(b.about):'')+'</p>':'');
-  if(!x){h+='<button class="b pri" style="width:100%;padding:12px;margin-top:10px" onclick="propose(\''+ai+'\',\''+bi+'\')">יצירת הצעה ושליחה בוואטסאפ</button><p class="hint" style="text-align:center;margin-top:6px">ההודעה אנונימית: בלי שם, בלי טלפון ובלי תמונה.</p>'}
+  if(!x){h+='<button class="b pri" style="width:100%;padding:12px;margin-top:10px" onclick="propose(\''+ai+'\',\''+bi+'\',this)">יצירת הצעה ושליחה בוואטסאפ</button><p class="hint" style="text-align:center;margin-top:6px">ההודעה אנונימית: בלי שם, בלי טלפון ובלי תמונה.</p>'}
   else{h+='<div class="flow">'+FLOW.map(function(f){return '<button class="'+(x.stage===f?'on':'')+'" onclick="stage(\''+x.id+'\',\''+f+'\',\''+ai+'\',\''+bi+'\')">'+f+'</button>'}).join('')+'</div>'
    +'<div class="ans">תשובות: '+esc(a.first)+': <b>'+esc(x.answerA||'עוד לא')+'</b> · '+esc(b.first)+': <b>'+esc(x.answerB||'עוד לא')+'</b></div>'
-   +'<a class="wa" target="_blank" rel="noopener" href="'+waLink(a,waMsg(a,b,x.tokenA))+'">שליחה בוואטסאפ ל'+esc(a.first)+'</a>'
-   +'<a class="wa" style="background:#178A47" target="_blank" rel="noopener" href="'+waLink(b,waMsg(b,a,x.tokenB))+'">שליחה בוואטסאפ ל'+esc(b.first)+' (רק אחרי ש'+esc(a.first)+' אמר כן)</a>'
+   +'<a class="wa" target="_blank" rel="noopener" onclick="mark(\''+ai+'\',\'offer\',\''+esc(b.first).replace(/'/g,'׳')+'\',1)" href="'+esc(waLink(a,waMsg(a,b,x.tokenA)))+'">שליחה בוואטסאפ ל'+esc(a.first)+'</a>'
+   +'<a class="wa" style="background:#178A47" target="_blank" rel="noopener" onclick="mark(\''+bi+'\',\'offer\',\''+esc(a.first).replace(/'/g,'׳')+'\',1)" href="'+esc(waLink(b,waMsg(b,a,x.tokenB)))+'">שליחה בוואטסאפ ל'+esc(b.first)+' (רק אחרי ש'+esc(a.first)+' אמר כן)</a>'
    +'<div style="margin-top:10px"><input id="rsn" placeholder="סיבה / הערה להצעה הזו" value="'+esc(x.reason||'')+'"><button class="b" style="margin-top:6px" onclick="stage(\''+x.id+'\',\'\',\''+ai+'\',\''+bi+'\')">שמירת הערה</button></div>'}
   open(h)}
-function propose(a,b){api({action:'propose',aId:a,bId:b}).then(function(j){if(!j.ok)throw 0;return login(KEY)}).then(function(){cmp(a,b)}).catch(function(){alert('לא הצלחנו ליצור הצעה. נסי שוב.')})}
+function propose(a,b,el){if(window.PBUSY)return;PBUSY=true;if(el){el.disabled=true;el.textContent='יוצרת הצעה, רק רגע…'}api({action:'propose',aId:a,bId:b}).then(function(j){if(!j.ok)throw 0;return login(KEY)}).then(function(){cmp(a,b)}).catch(function(){if(el){el.disabled=false;el.textContent='יצירת הצעה ושליחה בוואטסאפ'}alert('לא הצלחנו ליצור הצעה. נסי שוב.')}).finally(function(){PBUSY=false})}
+var PBUSY=false;
 function stage(id,st,a,b){var o={action:'setStage',id:id,reason:(document.getElementById('rsn')||{}).value};if(st)o.stage=st;
   api(o).then(function(){return login(KEY)}).then(function(){cmp(a,b)}).catch(function(){alert('השמירה נכשלה. נסי שוב.')})}
-function note(id){var a=byId(id);open('<button class="close" onclick="shut()">×</button><h2>הערה פנימית: '+esc(a.first)+'</h2><p class="hint">רק מי שבניהול רואה את ההערה.</p><textarea id="nt" style="min-height:110px">'+esc(a.internalNote||'')+'</textarea><div style="margin-top:12px;display:flex;gap:8px"><button class="b pri" onclick="saveNote(\''+id+'\')">שמירה</button><button class="b" onclick="shut()">ביטול</button></div>')}
-function saveNote(id){api({action:'savePerson',person:{id:id,internalNote:document.getElementById('nt').value}}).then(function(){shut();return login(KEY)}).catch(function(){alert('השמירה נכשלה.')})}
+function note(id){upd(id)}
 function full(id){var a=byId(id),L={gender:'מין',age:'גיל',city:'עיר',marital:'מצב משפחתי',hashkafa:'סגנון',shabbat:'שבת',kosher:'כשרות',kids:'ילדים',kidsHome:'ילדים בבית',work:'עיסוק',langs:'שפות',ageFrom:'גיל מ',ageTo:'גיל עד',lookH:'סגנון מבוקש',mustH:'סגנון חובה',lookPlace:'מקום',mustPlace:'מקום חובה',openKids:'פתוח לילדים',goal:'מחפש/ת',values:'חשוב בבית',about:'במילים שלו/ה',phone:'טלפון',email:'מייל',notes:'הערות',wa:'הסכים לוואטסאפ',forWhom:'נרשם עבור',proxyName:'שם הממלא',proxyPhone:'טלפון הממלא',source:'מקור',ts:'נרשם'};
   open('<button class="close" onclick="shut()">×</button><h2>'+esc(a.first+' '+a.last)+'</h2><div class="cmp" style="grid-template-columns:auto 1fr">'+Object.keys(L).filter(function(k){return a[k]!==''&&a[k]!=null}).map(function(k){var v=a[k];if(k==='ts')v=new Date(v).toLocaleDateString('he-IL');if(v==='on')v='כן';return '<div class="k">'+L[k]+'</div><div>'+esc(v)+'</div>'}).join('')+'</div>'
    +'<button class="b" onclick="toggleActive(\''+id+'\')">'+(a.active==='לא'?'החזרה לפעילים':'הוצאה מהרשימה (התחתן/ה או ביקש/ה להפסיק)')+'</button>')}
