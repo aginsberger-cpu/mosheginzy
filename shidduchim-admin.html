@@ -101,7 +101,7 @@ input[type=date]{color-scheme:dark}
     <button class="b" id="reload" title="רענון">↻</button>
   </div>
   <div class="card nb" id="nb"><div class="nb-h"><b>📝 המחברת שלי</b><span id="nbs" role="status">נשמר לבד בזמן שכותבים</span></div>
-    <textarea id="nbt" maxlength="8400" aria-label="המחברת שלי" placeholder="כאן כותבים חופשי. למשל:&#10;דיברתי עם דוד, להתקשר שוב מחר&#10;רחל, לחכות לתשובה"></textarea></div>
+    <textarea id="nbt" maxlength="8400" aria-label="המחברת שלי" placeholder="כאן כותבים חופשי. למשל:&#10;דיברתי עם דוד, להתקשר שוב מחר&#10;רחל, לחכות לתשובה"></textarea><button class="b pri" id="nbb" style="width:100%;margin-top:10px;padding:13px;font-size:1.05rem">💾 שמירה</button></div>
   <div id="list"><div class="load">טוען…</div></div>
 </main>
 
@@ -146,10 +146,11 @@ function nbSave(){if(NB.busy||!NB.dirty)return;NB.busy=true;NB.dirty=false;nbSay
       /* אם אי אפשר ליצור שורה חדשה, משתמשים בשורת הבדיקה הישנה (בדיקה למחיקה) */
       o.id=NB.test;return api({action:'savePerson',person:o}).then(function(k){if(!k.ok)k.error=(j.error||'?')+' / '+(k.error||'?');return k})})})
   .then(function(j){if(!j.ok)throw new Error(j.error||j.msg||j.message||JSON.stringify(j));return nbGet()}).then(function(s){NB.srv=s;if(s!==v)throw new Error('read '+s.length+' of '+v.length);if(!NB.dirty){nbDraft(null);nbSay('✓ נשמר')}})
-  .catch(function(e){NB.dirty=true;nbDraft(nbt.value);nbSay('עוד לא נשמר בגיליון, אבל שמור במחשב הזה. (תקלה: '+String(e&&e.message||e).slice(0,140)+')',1);clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,15000);NB.bad=1})
+  .catch(function(e){NB.dirty=true;nbDraft(nbt.value);nbSay('✓ נשמר במחשב הזה. עוד לא בגיליון (תקלה: '+String(e&&e.message||e).slice(0,140)+')',1);clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,60000);NB.bad=1})
   .finally(function(){NB.busy=false;if(NB.dirty&&!NB.bad){clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,1500)}NB.bad=0})}
 nbt.oninput=nbEdit;
-window.addEventListener('beforeunload',function(e){if(NB.dirty||NB.busy){e.preventDefault();e.returnValue=''}});
+document.getElementById('nbb').onclick=function(){NB.dirty=true;nbDraft(nbt.value);clearTimeout(NB.tm);if(NB.busy)nbSay('שומרת…');else nbSave()};
+window.addEventListener('beforeunload',function(e){var ok=false;try{ok=localStorage.getItem('mt-nb')===nbt.value}catch(x){}if((NB.dirty||NB.busy)&&!ok){e.preventDefault();e.returnValue=''}});
 
 /* מעקב: נשמר בתחילת ההערה הפנימית, כך: [מעקב: מצב|תאריך|תזכורת|פרט] ואם צריך [וואטסאפ: מספר] */
 var ST={sent:'נשלחה הודעה',reply:'לדבר איתו/ה',talked:'דיברנו',offer:'נשלחה הצעה',pause:'לא עכשיו'};
