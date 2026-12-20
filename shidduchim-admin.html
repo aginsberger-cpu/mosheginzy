@@ -114,17 +114,17 @@ var KEY='',P=[],PR=[],G='follow',CAP=+(localStorage.getItem('mt-cap')||10);
 var ACTIVE=['הוצע','הבחור מעוניין','הבחורה מעוניינת','נפגשו','ממשיכים'];
 var FLOW=['הוצע','הבחור מעוניין','הבחורה מעוניינת','נפגשו','ממשיכים','מזל טוב 🎉','לא מתאים'];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function api(o){o.key=KEY;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function api(o,k){o.key=k==null?KEY:k;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
 
 /* כניסה */
-function login(k){KEY=k;return api({action:'list'}).then(function(j){if(!j.ok)throw 0;setPeople(j.people||[]);PR=dedupe(j.proposals||[]);
+function login(k){return api({action:'list'},k).then(function(j){if(!j.ok)throw 0;KEY=k;setPeople(j.people||[]);PR=dedupe(j.proposals||[]);
   try{sessionStorage.setItem('mt-k',k)}catch(e){}document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;document.getElementById('logout').hidden=false;render()})}
 document.getElementById('go').onclick=function(){var b=this;b.disabled=true;document.getElementById('lerr').textContent='';
   login(document.getElementById('pw').value).catch(function(){document.getElementById('lerr').textContent='סיסמה שגויה, או שאין חיבור.'}).finally(function(){b.disabled=false})};
-document.getElementById('pw').onkeydown=function(e){if(e.key==='Enter')document.getElementById('go').click()};
+document.getElementById('pw').onkeydown=function(e){if(e.key==='Enter'&&!document.getElementById('go').disabled)document.getElementById('go').click()};
 document.getElementById('logout').onclick=function(){try{sessionStorage.removeItem('mt-k')}catch(e){}location.reload()};
 document.getElementById('reload').onclick=function(){login(KEY).catch(function(){})};
-try{var k0=sessionStorage.getItem('mt-k');if(k0)login(k0).catch(function(){})}catch(e){}
+try{var k0=sessionStorage.getItem('mt-k');if(k0){var g0=document.getElementById('go');g0.disabled=true;g0.textContent='נכנסת, רק רגע…';login(k0).catch(function(){}).finally(function(){g0.disabled=false;g0.textContent='כניסה'})}}catch(e){}
 
 /* המחברת: דף חופשי אחד, נשמר בגיליון בשורה מיוחדת (source=notebook) שלא מוצגת כנרשם */
 var NF=['about','notes','internalNote','values','goal','work','langs','lookH','hashkafa','marital','city','kids','kidsHome','kosher','shabbat','email','proxyName','openKids','lookPlace'];
