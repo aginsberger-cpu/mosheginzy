@@ -138,12 +138,15 @@ function setPeople(L){var n=nbOf(L);P=L.filter(function(p){return p.source!=='no
   if(NB.busy||NB.dirty)return;NB.id=n?n.id:null;NB.srv=nbRead(n);var d=null;if(!NB.ready){try{d=localStorage.getItem('mt-nb')}catch(e){}}NB.ready=true;
   if(d!=null&&d!==NB.srv){nbt.value=d;nbEdit()}else nbt.value=NB.srv}
 function nbEdit(){NB.dirty=true;nbDraft(nbt.value);nbSay('כותבת…');clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,1500)}
-function nbGet(){return api({action:'list'}).then(function(j){if(!j.ok)throw 0;var n=nbOf(j.people||[]);if(n)NB.id=n.id;return nbRead(n)})}
+function nbGet(){return api({action:'list'}).then(function(j){if(!j.ok)throw 0;var n=nbOf(j.people||[]);var ts=(j.people||[]).filter(function(p){return p.source==='test'})[0];NB.test=ts?ts.id:null;if(n)NB.id=n.id;return nbRead(n)})}
 function nbSave(){if(NB.busy||!NB.dirty)return;NB.busy=true;NB.dirty=false;nbSay('שומרת…');var v='';
   nbGet().then(function(s){if(s!==NB.srv&&s!==nbt.value&&s.trim()){nbt.value=(nbt.value+'\n\n— נכתב ממחשב אחר —\n'+s).slice(0,8400)}
-    v=nbt.value;var o=nbPack(v);o.source='notebook';o.active='לא';o.first='המחברת שלי';o.last='(לא למחוק)';if(NB.id!=null)o.id=NB.id;return api({action:'savePerson',person:o})})
-  .then(function(j){if(!j.ok)throw 0;return nbGet()}).then(function(s){NB.srv=s;if(s!==v)throw 0;if(!NB.dirty){nbDraft(null);nbSay('✓ נשמר')}})
-  .catch(function(){NB.dirty=true;nbDraft(nbt.value);nbSay('עוד לא נשמר. מנסה שוב, לא לסגור את העמוד',1);clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,15000);NB.bad=1})
+    v=nbt.value;var o=nbPack(v);o.source='notebook';o.active='לא';o.first='המחברת שלי';o.last='(לא למחוק)';o.gender='בחור';o.forWhom='עצמי';o.phone='0';o.age='0';if(NB.id!=null)o.id=NB.id;
+    return api({action:'savePerson',person:o}).then(function(j){if(j.ok||NB.id!=null||NB.test==null)return j;
+      /* אם אי אפשר ליצור שורה חדשה, משתמשים בשורת הבדיקה הישנה (בדיקה למחיקה) */
+      o.id=NB.test;return api({action:'savePerson',person:o}).then(function(k){if(!k.ok)k.error=(j.error||'?')+' / '+(k.error||'?');return k})})})
+  .then(function(j){if(!j.ok)throw new Error(j.error||j.msg||j.message||JSON.stringify(j));return nbGet()}).then(function(s){NB.srv=s;if(s!==v)throw new Error('read '+s.length+' of '+v.length);if(!NB.dirty){nbDraft(null);nbSay('✓ נשמר')}})
+  .catch(function(e){NB.dirty=true;nbDraft(nbt.value);nbSay('עוד לא נשמר בגיליון, אבל שמור במחשב הזה. (תקלה: '+String(e&&e.message||e).slice(0,140)+')',1);clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,15000);NB.bad=1})
   .finally(function(){NB.busy=false;if(NB.dirty&&!NB.bad){clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,1500)}NB.bad=0})}
 nbt.oninput=nbEdit;
 window.addEventListener('beforeunload',function(e){if(NB.dirty||NB.busy){e.preventDefault();e.returnValue=''}});
@@ -158,7 +161,7 @@ function trk(p){var s=String(p.internalNote||''),o={k:'',d:'',r:'',x:'',wa:'',no
   if(m){for(var k in ST)if(ST[k]===m[1])o.k=k;o.d=m[2];o.r=m[3];o.x=m[4]}if(w)o.wa=w[1];
   o.note=s.replace(/\[מעקב: [^\]]*\]\s*/,'').replace(/\[וואטסאפ: \d+\]\s*/,'').trim();return o}
 function pack(o){var s='';if(o.k)s+='[מעקב: '+ST[o.k]+'|'+o.d+'|'+o.r+'|'+String(o.x||'').replace(/[\[\]|\n]/g,' ').trim().slice(0,80)+'] ';if(o.wa)s+='[וואטסאפ: '+o.wa+'] ';return (s+o.note).trim()}
-function saveTrk(id,o){var p=byId(id),old=p.internalNote;p.internalNote=pack(o);return api({action:'savePerson',person:{id:id,internalNote:p.internalNote}}).then(function(j){if(!j.ok)throw 0}).catch(function(){p.internalNote=old;render();alert('המעקב של '+p.first+' לא נשמר. נא לנסות שוב.')})}
+function saveTrk(id,o){var p=byId(id),old=p.internalNote;p.internalNote=pack(o);return api({action:'savePerson',person:{id:id,internalNote:p.internalNote}}).then(function(j){if(!j.ok)throw new Error(j.error||JSON.stringify(j))}).catch(function(e){p.internalNote=old;render();alert('המעקב של '+p.first+' לא נשמר. נא לנסות שוב.\n(תקלה: '+String(e&&e.message||e).slice(0,140)+')')})}
 function mark(id,k,x,later){var o=trk(byId(id));o.k=k;o.d=day();o.r=k==='sent'||k==='offer'?day(2):'';o.x=x||'';saveTrk(id,o);
   /* כשלוחצים על קישור לוואטסאפ מחכים רגע, כדי שהקישור ייפתח לפני שהשורה זזה */
   setTimeout(function(){if(!document.getElementById('ov').classList.contains('on'))render()},later?400:0)}
