@@ -137,16 +137,16 @@ function nbDraft(v){try{v==null?localStorage.removeItem('mt-nb'):localStorage.se
 function setPeople(L){var n=nbOf(L);P=L.filter(function(p){return p.source!=='notebook'});P.forEach(function(p){p.id=String(p.id)});
   if(NB.busy||NB.dirty)return;NB.id=n?n.id:null;NB.srv=nbRead(n);var d=null;if(!NB.ready){try{d=localStorage.getItem('mt-nb')}catch(e){}}NB.ready=true;
   if(d!=null&&d!==NB.srv){nbt.value=d;nbEdit()}else nbt.value=NB.srv}
-function nbEdit(){NB.dirty=true;nbDraft(nbt.value);nbSay('כותבת…');clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,1500)}
-function nbGet(){return api({action:'list'}).then(function(j){if(!j.ok)throw 0;var n=nbOf(j.people||[]);var ts=(j.people||[]).filter(function(p){return p.source==='test'})[0];NB.test=ts?ts.id:null;if(n)NB.id=n.id;return nbRead(n)})}
+function nbEdit(){NB.dirty=true;nbDraft(nbt.value);nbSay('כותבת…');clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,3000)}
+function nbGet(w){return api({action:'list'}).then(function(j){if(!j.ok)throw new Error(w+' '+JSON.stringify(j).slice(0,110));var n=nbOf(j.people||[]);var ts=(j.people||[]).filter(function(p){return p.source==='test'})[0];NB.test=ts?ts.id:null;if(n)NB.id=n.id;return nbRead(n)})}
 function nbSave(){if(NB.busy||!NB.dirty)return;NB.busy=true;NB.dirty=false;nbSay('שומרת…');var v='';
-  nbGet().then(function(s){if(s!==NB.srv&&s!==nbt.value&&s.trim()){nbt.value=(nbt.value+'\n\n— נכתב ממחשב אחר —\n'+s).slice(0,8400)}
+  nbGet('A').then(function(s){if(s!==NB.srv&&s!==nbt.value&&s.trim()){nbt.value=(nbt.value+'\n\n— נכתב ממחשב אחר —\n'+s).slice(0,8400)}
     v=nbt.value;var o=nbPack(v);o.source='notebook';o.active='לא';o.first='המחברת שלי';o.last='(לא למחוק)';o.gender='בחור';o.forWhom='עצמי';o.phone='0';o.age='0';if(NB.id!=null)o.id=NB.id;
     return api({action:'savePerson',person:o}).then(function(j){if(j.ok||NB.id!=null||NB.test==null)return j;
       /* אם אי אפשר ליצור שורה חדשה, משתמשים בשורת הבדיקה הישנה (בדיקה למחיקה) */
       o.id=NB.test;return api({action:'savePerson',person:o}).then(function(k){if(!k.ok)k.error=(j.error||'?')+' / '+(k.error||'?');return k})})})
-  .then(function(j){if(!j.ok)throw new Error(j.error||j.msg||j.message||JSON.stringify(j));return nbGet()}).then(function(s){NB.srv=s;if(s!==v)throw new Error('read '+s.length+' of '+v.length);if(!NB.dirty){nbDraft(null);nbSay('✓ נשמר')}})
-  .catch(function(e){NB.dirty=true;nbDraft(nbt.value);nbSay('✓ נשמר במחשב הזה. עוד לא בגיליון (תקלה: '+String(e&&e.message||e).slice(0,140)+')',1);clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,60000);NB.bad=1})
+  .then(function(j){if(!j.ok)throw new Error('B '+JSON.stringify(j).slice(0,110));return nbGet('C')}).then(function(s){NB.srv=s;if(s!==v)throw new Error('read '+s.length+' of '+v.length);if(!NB.dirty){nbDraft(null);nbSay('✓ נשמר')}})
+  .catch(function(e){NB.dirty=true;nbDraft(nbt.value);nbSay('✓ נשמר במחשב הזה. עוד לא בגיליון (תקלה: '+String(e&&e.message||e).slice(0,140)+')',1);clearTimeout(NB.tm);NB.bad=1})
   .finally(function(){NB.busy=false;if(NB.dirty&&!NB.bad){clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,1500)}NB.bad=0})}
 nbt.oninput=nbEdit;
 document.getElementById('nbb').onclick=function(){NB.dirty=true;nbDraft(nbt.value);clearTimeout(NB.tm);if(NB.busy)nbSay('שומרת…');else nbSave()};
