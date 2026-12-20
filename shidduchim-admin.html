@@ -68,6 +68,8 @@ input[type=date]{color-scheme:dark}
 .fr{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:8px;padding:12px 14px}.fr.now{border-color:rgba(242,194,122,.6);background:rgba(242,194,122,.08)}
 .fr .fi{flex:1;min-width:210px}.fr h4{margin:0;font-size:1rem}.fr .meta{margin:2px 0 0}.fr .st{font-size:.84rem;color:var(--ok);margin-top:3px}.fr .st.late{color:var(--warn)}.fr .st.non{color:var(--muted)}
 .fr .b{text-decoration:none;display:inline-block}.fr .b.w{background:#1FA855;color:#fff;border:0;font-weight:600}
+.nb{margin-bottom:14px;border-color:rgba(243,210,122,.55)}.nb-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.nb-h b{color:var(--gold2);font-size:1.1rem}.nb-h span{font-size:.84rem;color:var(--ok)}.nb-h span.bad{color:var(--warn)}
+.nb textarea{min-height:190px;line-height:1.8;font-size:17px;resize:vertical;display:block}.fr .fi{cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.lb{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.form2{grid-template-columns:1fr}}
 </style>
@@ -98,6 +100,8 @@ input[type=date]{color-scheme:dark}
     <button class="b add" id="addBtn">+ הוספת מועמד</button>
     <button class="b" id="reload" title="רענון">↻</button>
   </div>
+  <div class="card nb" id="nb"><div class="nb-h"><b>📝 המחברת שלי</b><span id="nbs" role="status">נשמר לבד בזמן שכותבים</span></div>
+    <textarea id="nbt" maxlength="8400" aria-label="המחברת שלי" placeholder="כאן כותבים חופשי. למשל:&#10;דיברתי עם דוד, להתקשר שוב מחר&#10;רחל, לחכות לתשובה"></textarea></div>
   <div id="list"><div class="load">טוען…</div></div>
 </main>
 
@@ -113,7 +117,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function api(o){o.key=KEY;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
 
 /* כניסה */
-function login(k){KEY=k;return api({action:'list'}).then(function(j){if(!j.ok)throw 0;P=j.people||[];PR=dedupe(j.proposals||[]);
+function login(k){KEY=k;return api({action:'list'}).then(function(j){if(!j.ok)throw 0;setPeople(j.people||[]);PR=dedupe(j.proposals||[]);
   try{sessionStorage.setItem('mt-k',k)}catch(e){}document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;document.getElementById('logout').hidden=false;render()})}
 document.getElementById('go').onclick=function(){var b=this;b.disabled=true;document.getElementById('lerr').textContent='';
   login(document.getElementById('pw').value).catch(function(){document.getElementById('lerr').textContent='סיסמה שגויה, או שאין חיבור.'}).finally(function(){b.disabled=false})};
@@ -121,6 +125,28 @@ document.getElementById('pw').onkeydown=function(e){if(e.key==='Enter')document.
 document.getElementById('logout').onclick=function(){try{sessionStorage.removeItem('mt-k')}catch(e){}location.reload()};
 document.getElementById('reload').onclick=function(){login(KEY).catch(function(){})};
 try{var k0=sessionStorage.getItem('mt-k');if(k0)login(k0).catch(function(){})}catch(e){}
+
+/* המחברת: דף חופשי אחד, נשמר בגיליון בשורה מיוחדת (source=notebook) שלא מוצגת כנרשם */
+var NF=['about','notes','internalNote','values','goal','work','langs','lookH','hashkafa','marital','city','kids','kidsHome','kosher','shabbat','email','proxyName','openKids','lookPlace'];
+var NB={id:null,srv:'',dirty:false,busy:false,ready:false,tm:0},nbt=document.getElementById('nbt'),nbs=document.getElementById('nbs');
+function nbOf(L){return L.filter(function(p){return p.source==='notebook'})[0]}
+function nbRead(p){return p?NF.map(function(k){var m=String(p[k]==null?'':p[k]).match(/«([\s\S]*)»/);return m?m[1]:''}).join('').replace(/\r/g,''):''}
+function nbPack(s){var o={},i=0;NF.forEach(function(k){var n=Math.min(i+450,s.length),c=s.charCodeAt(n-1);if(n<s.length&&c>=0xD800&&c<=0xDBFF)n--;o[k]=i<s.length?'«'+s.slice(i,n)+'»':'';i=n});return o}
+function nbSay(s,bad){nbs.textContent=s;nbs.className=bad?'bad':''}
+function nbDraft(v){try{v==null?localStorage.removeItem('mt-nb'):localStorage.setItem('mt-nb',v)}catch(e){}}
+function setPeople(L){var n=nbOf(L);P=L.filter(function(p){return p.source!=='notebook'});P.forEach(function(p){p.id=String(p.id)});
+  if(NB.busy||NB.dirty)return;NB.id=n?n.id:null;NB.srv=nbRead(n);var d=null;if(!NB.ready){try{d=localStorage.getItem('mt-nb')}catch(e){}}NB.ready=true;
+  if(d!=null&&d!==NB.srv){nbt.value=d;nbEdit()}else nbt.value=NB.srv}
+function nbEdit(){NB.dirty=true;nbDraft(nbt.value);nbSay('כותבת…');clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,1500)}
+function nbGet(){return api({action:'list'}).then(function(j){if(!j.ok)throw 0;var n=nbOf(j.people||[]);if(n)NB.id=n.id;return nbRead(n)})}
+function nbSave(){if(NB.busy||!NB.dirty)return;NB.busy=true;NB.dirty=false;nbSay('שומרת…');var v='';
+  nbGet().then(function(s){if(s!==NB.srv&&s!==nbt.value&&s.trim()){nbt.value=(nbt.value+'\n\n— נכתב ממחשב אחר —\n'+s).slice(0,8400)}
+    v=nbt.value;var o=nbPack(v);o.source='notebook';o.active='לא';o.first='המחברת שלי';o.last='(לא למחוק)';if(NB.id!=null)o.id=NB.id;return api({action:'savePerson',person:o})})
+  .then(function(j){if(!j.ok)throw 0;return nbGet()}).then(function(s){NB.srv=s;if(s!==v)throw 0;if(!NB.dirty){nbDraft(null);nbSay('✓ נשמר')}})
+  .catch(function(){NB.dirty=true;nbDraft(nbt.value);nbSay('עוד לא נשמר. מנסה שוב, לא לסגור את העמוד',1);clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,15000);NB.bad=1})
+  .finally(function(){NB.busy=false;if(NB.dirty&&!NB.bad){clearTimeout(NB.tm);NB.tm=setTimeout(nbSave,1500)}NB.bad=0})}
+nbt.oninput=nbEdit;
+window.addEventListener('beforeunload',function(e){if(NB.dirty||NB.busy){e.preventDefault();e.returnValue=''}});
 
 /* מעקב: נשמר בתחילת ההערה הפנימית, כך: [מעקב: מצב|תאריך|תזכורת|פרט] ואם צריך [וואטסאפ: מספר] */
 var ST={sent:'נשלחה הודעה',reply:'לדבר איתו/ה',talked:'דיברנו',offer:'נשלחה הצעה',pause:'לא עכשיו'};
@@ -165,7 +191,7 @@ function frow(p,s){var o=trk(p),id="'"+p.id+"'",t=introTo(p),can=o.wa||digits(t.
   else if(o.k==='sent')a=m('reply','קיבלתי תשובה',1)+m('talked','כבר דיברנו')+(due(o)&&on(p.wa)?wa('תזכורת בוואטסאפ',1):'');
   else if(o.k==='reply')a=m('talked','דיברנו ✓',1);
   else if(o.k==='talked')a='<button class="b pri" onclick="match('+id+')">הצע התאמות</button>';
-  return '<div class="card fr'+(due(o)?' now':'')+'"><div class="fi"><h4>'+esc(p.first+' '+p.last)+(s>=55&&(!o.k||o.k==='talked')?' <span class="pill">התאמה '+s+'%</span>':'')+'</h4><div class="meta">'+esc([p.age,p.city].filter(Boolean).join(' · '))+(proxy(p)?' · נרשם/ה ע״י '+esc(p.proxyName):'')+'</div>'+(!on(p.wa)&&!o.k?'<div class="meta">הוריד/ה בטופס את האישור לוואטסאפ. ההודעה רק שואלת אם זה בסדר</div>':'')+stLine(p)+(o.note?'<div class="meta">📝 '+esc(o.note)+'</div>':'')+'</div><div class="acts">'+a+'<button class="b" onclick="upd('+id+')">עדכון</button></div></div>'}
+  return '<div class="card fr'+(due(o)?' now':'')+'"><div class="fi" onclick="upd('+id+')"><h4>'+esc(p.first+' '+p.last)+(s>=55&&(!o.k||o.k==='talked')?' <span class="pill">התאמה '+s+'%</span>':'')+'</h4><div class="meta">'+esc([p.age,p.city].filter(Boolean).join(' · '))+(proxy(p)?' · נרשם/ה ע״י '+esc(p.proxyName):'')+'</div>'+(!on(p.wa)&&!o.k?'<div class="meta">הוריד/ה בטופס את האישור לוואטסאפ. ההודעה רק שואלת אם זה בסדר</div>':'')+stLine(p)+(o.note?'<div class="meta">📝 '+esc(o.note)+'</div>':'')+'</div><div class="acts">'+a+'<button class="b" onclick="upd('+id+')">עדכון</button></div></div>'}
 function upd(id){var p=byId(id),o=trk(p);window.UK=o.k;open('<button class="close" onclick="shut()">×</button><h2>'+esc(p.first+' '+p.last)+'</h2><p class="hint">איפה זה עומד?</p><div class="chips" id="uk">'+[['','עוד לא פניתי']].concat(Object.keys(ST).map(function(k){return[k,ST[k]]})).map(function(x){return '<button class="tab'+(x[0]===o.k?' on':'')+'" style="padding:7px 13px" onclick="UK=\''+x[0]+'\';this.parentNode.querySelectorAll(\'.tab\').forEach(function(t){t.classList.remove(\'on\')});this.classList.add(\'on\')">'+x[1]+'</button>'}).join('')+'</div>'
   +'<label class="lb" for="ux">פרט קצר (למשל: לדבר ביום שלישי ב-20:00)</label><input id="ux" maxlength="80" value="'+esc(o.x)+'"><label class="lb" for="ur">להזכיר לי בתאריך (לא חובה)</label><input type="date" id="ur" value="'+esc(o.r)+'">'
   +'<label class="lb" for="nt">הערה שלי</label><textarea id="nt" maxlength="440" style="min-height:80px">'+esc(o.note)+'</textarea><label class="lb" for="uw">מספר וואטסאפ אחר, אם שונה מהטופס</label><input id="uw" inputmode="tel" dir="ltr" value="'+esc(o.wa)+'">'
@@ -210,7 +236,7 @@ function bestPairs(){var men=P.filter(function(p){return p.gender==='בחור'&&
 /* תצוגה */
 function stats(){var m=P.filter(function(p){return p.gender==='בחור'}).length;
   document.getElementById('stats').innerHTML='<div class="card stat"><b>'+P.length+'</b><span>נרשמים</span></div><div class="card stat"><b>'+m+'</b><span>בחורים</span></div><div class="card stat"><b>'+(P.length-m)+'</b><span>בחורות</span></div><div class="card stat"><b>'+P.filter(isNew).length+'</b><span>חדשים השבוע</span></div>'}
-function render(){stats();if(G==='board')return board();if(G==='follow')return follow();
+function render(){stats();document.getElementById('nb').hidden=G!=='follow';if(G==='board')return board();if(G==='follow')return follow();
   var q=document.getElementById('q').value.trim(),L=P.filter(function(p){return p.gender===G&&(!q||[p.first,p.last,p.city,p.hashkafa].join(' ').indexOf(q)>-1)});
   document.getElementById('list').innerHTML=L.length?'<div class="grid">'+L.map(card).join('')+'</div>':'<div class="empty">אין עדיין נרשמים כאן.</div>'}
 function card(p){var h=propsOf(p.id);
