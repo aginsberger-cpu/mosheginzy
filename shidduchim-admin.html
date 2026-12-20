@@ -141,10 +141,10 @@ function proxy(p){return p.forWhom&&p.forWhom!=='עצמי'}
 function digits(v){var n=String(v||'').replace(/\D/g,'');return n.length>=9?n:''}
 function introTo(p){return {phone:proxy(p)&&digits(p.proxyPhone)?p.proxyPhone:p.phone,internalNote:p.internalNote}}
 function introMsg(p,again){var f=String(p.first).trim(),px=proxy(p),n=px?String(p.proxyName||'').trim():f,w=p.gender==='בחורה';
-  if(!on(p.wa))return isEn(p)?'Hi '+n+', this is Mosh Tov 💍\nThank you for signing '+(px?f+' ':'')+'up with us. Is it OK if we write to you here on WhatsApp? If not, no problem at all, and we will not message again.'
-    :'שלום'+(n?' '+n:'')+', כאן Mosh Tov 💍\n'+(px?'תודה שרשמת אלינו את '+f:'תודה שנרשמת אלינו')+'.\nנוח לך שנכתוב לך כאן בוואטסאפ? אם לא, אין שום בעיה, ולא נכתוב שוב.';
-  if(isEn(p))return 'Hi '+n+', this is Mosh Tov 💍\n'+(again?'Just following up on my message. ':'Thank you for signing '+(px?f+' ':'')+'up with us. ')+'Before we suggest anyone, we would love a short intro call, just a few minutes, to understand what would be a good fit.\nWhen is a good time to talk?';
-  return 'שלום'+(n?' '+n:'')+', כאן Mosh Tov 💍\n'+(again?'רציתי לוודא שההודעה שלנו הגיעה.\n':px?'תודה שרשמת אלינו את '+f+'.\n':'תודה שנרשמת אלינו.\n')+'לפני שנציע '+(px?'הצעה':w?'לך מישהו':'לך מישהי')+', נשמח לשיחת היכרות קצרה, כמה דקות, כדי להבין בדיוק מה מתאים.\nמתי נוח לך לדבר?'}
+  if(!on(p.wa))return isEn(p)?'Hi '+n+', this is Mosh Tov\nThank you for signing '+(px?f+' ':'')+'up with us. Is it OK if we write to you here on WhatsApp? If not, no problem at all, and we will not message again.'
+    :'שלום'+(n?' '+n:'')+', כאן Mosh Tov\n'+(px?'תודה שרשמת אלינו את '+f:'תודה שנרשמת אלינו')+'.\nנוח לך שנכתוב לך כאן בוואטסאפ? אם לא, אין שום בעיה, ולא נכתוב שוב.';
+  if(isEn(p))return 'Hi '+n+', this is Mosh Tov\n'+(again?'Just following up on my message. ':'Thank you for signing '+(px?f+' ':'')+'up with us. ')+'Before we suggest anyone, we would love a short intro call, just a few minutes, to understand what would be a good fit.\nWhen is a good time to talk?';
+  return 'שלום'+(n?' '+n:'')+', כאן Mosh Tov\n'+(again?'רציתי לוודא שההודעה שלנו הגיעה.\n':px?'תודה שרשמת אלינו את '+f+'.\n':'תודה שנרשמת אלינו.\n')+'לפני שנציע '+(px?'הצעה':w?'לך מישהו':'לך מישהי')+', נשמח לשיחת היכרות קצרה, כמה דקות, כדי להבין בדיוק מה מתאים.\nמתי נוח לך לדבר?'}
 function follow(){var q=document.getElementById('q').value.trim(),g={now:[],sent:[],reply:[],talked:[],offer:[],none:[],pause:[]},top={};
   P.forEach(function(p){top[p.id]=0});
   P.forEach(function(a){if(a.gender!=='בחור'||!active(a))return;P.forEach(function(b){if(b.gender!=='בחורה'||!active(b))return;var s=score(a,b).s;if(s>top[a.id])top[a.id]=s;if(s>top[b.id])top[b.id]=s})});
@@ -239,8 +239,8 @@ function isEn(p){return /-en$/.test(String(p.source||''))}
 var EN={'בחור':'man','בחורה':'woman','רווק/ה':'single','גרוש/ה':'divorced','אלמן/ה':'widowed','חילוני':'secular','מסורתי':'traditional','בתהליך התקרבות':'growing in observance','דתי':'religious','דתי לאומי':'religious Zionist','חרדי':'Haredi','משפחה וילדים':'family and children','שבת וחגים ביחד':'Shabbat and holidays together','בית פתוח לאורחים':'a home open to guests','בית שקט ורגוע':'a calm, quiet home','צמיחה ולימוד':'growth and learning','קריירה והצלחה':'career and success','טיולים והרפתקאות':'travel and adventure','הומור וקלילות':'humor and lightness'};
 function en(v){return String(v||'').split(/,\s*/).map(function(x){return EN[x]||x}).join(', ')}
 function anonEn(p){return [p.age,p.city,en(p.hashkafa),p.work,en(p.marital)].filter(Boolean).join(', ')+(p.values?'. Important to them: '+en(p.values):'')}
-function waMsg(to,other,token){if(isEn(to))return 'Hi '+to.first+', this is Mosh Tov 💍\nWe have a suggestion that looks like a good fit:\n'+anonEn(other)+'\nWould you like to hear more?\nReply with one tap: '+ANSWER+token+'&lang=en';
-  return 'שלום '+to.first+', כאן Mosh Tov 💍\nיש לנו הצעה שנראית לנו מתאימה:\n'+anon(other)+'\nמעוניין/ת לשמוע עוד?\nלתשובה בלחיצה: '+ANSWER+token}
+function waMsg(to,other,token){if(isEn(to))return 'Hi '+to.first+', this is Mosh Tov\nWe have a suggestion that looks like a good fit:\n'+anonEn(other)+'\nWould you like to hear more?\nReply with one tap: '+ANSWER+token+'&lang=en';
+  return 'שלום '+to.first+', כאן Mosh Tov\nיש לנו הצעה שנראית לנו מתאימה:\n'+anon(other)+'\nמעוניין/ת לשמוע עוד?\nלתשובה בלחיצה: '+ANSWER+token}
 function waLink(p,text){var n=String(trk(p).wa||p.phone||'').replace(/\D/g,'');n=n.replace(/^00/,'').replace(/^9720/,'972');if(n.length===10&&n[0]==='0')n='972'+n.slice(1);else if(n.length===9&&n[0]==='5')n='972'+n;/* הגיליון מוחק את ה-0 בהתחלה */else if(n.length===10)n='1'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
 function cmp(ai,bi){var a=byId(ai),b=byId(bi),r=score(a,b),x=findProp(ai,bi);
   var ageOk=+b.age>=+a.ageFrom&&+b.age<=+a.ageTo&&+a.age>=+b.ageFrom&&+a.age<=+b.ageTo,hOk=has(a.lookH,b.hashkafa)&&has(b.lookH,a.hashkafa),pOk=region(a.city)===region(b.city);
