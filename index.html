@@ -1003,18 +1003,18 @@ function get(){try{var v=JSON.parse(localStorage.getItem('mg-shabbat-city')||'nu
 function save(c){try{localStorage.setItem('mg-shabbat-city',JSON.stringify(c));}catch(e){}}
 function t(x){var m=(x&&x.date||'').match(/T(\d\d:\d\d)/);return m?m[1]:'';}
 function load(c){
- var u='https://www.hebcal.com/shabbat?cfg=json&geo=pos&latitude='+c[1]+'&longitude='+c[2]+'&tzid='+encodeURIComponent(c[3])+'&M=on&lg=he&b='+c[4];
+ var u='https://www.hebcal.com/shabbat?cfg=json&geo=pos&latitude='+c[1]+'&longitude='+c[2]+'&tzid='+encodeURIComponent(c[3])+'&M=on&lg='+(document.documentElement.lang==='en'?'s':'he')+'&b='+c[4];
  fetch(u).then(function(r){return r.json()}).then(function(d){
   var cn=null,h=null,p=null;(d.items||[]).forEach(function(it){if(it.category==='candles'&&!cn)cn=it;if(it.category==='havdalah'&&!h)h=it;if(it.category==='parashat'&&!p)p=it;});
-  if(!cn)return;var html='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4AF5E" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c1.3 1.5 1.6 2.6 0 4.2-1.6-1.6-1.3-2.7 0-4.2z"/><rect x="9.5" y="9" width="5" height="11" rx="1"/></svg><span>כניסת שבת <b>'+c[0]+' '+t(cn)+'</b></span>';
-  if(h)html+='<span class="sep">·</span><span>יציאה <b>'+t(h)+'</b></span>';
-  if(p&&p.hebrew)html+='<span class="sep">·</span><span>'+p.hebrew+'</span>';
-  html+='<span class="chg">שינוי עיר</span>';
-  el.innerHTML=html;el.style.display='flex';}).catch(function(){});}
+  if(!cn)return;var E=document.documentElement.lang==='en',tm=function(x){var v=t(x);if(!E||!v)return v;var H=+v.slice(0,2);return (H%12||12)+v.slice(2)+(H>=12?' PM':' AM')};var html='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4AF5E" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c1.3 1.5 1.6 2.6 0 4.2-1.6-1.6-1.3-2.7 0-4.2z"/><rect x="9.5" y="9" width="5" height="11" rx="1"/></svg><span>'+(E?'Shabbat begins ':'כניסת שבת ')+'<b><span>'+c[0]+'</span> '+tm(cn)+'</b></span>';
+  if(h)html+='<span class="sep">·</span><span>'+(E?'Ends ':'יציאה ')+'<b>'+tm(h)+'</b></span>';
+  var pt=p&&(E?p.title:p.hebrew);if(pt&&!(E&&/[א-ת]/.test(pt)))html+='<span class="sep">·</span><span>'+pt+'</span>';
+  html+='<span class="chg">'+(E?'Change city':'שינוי עיר')+'</span>';
+  el.innerHTML=html;el.style.display='flex';el.style.opacity='';}).catch(function(){el.style.opacity='';if(picked){el.innerHTML=document.documentElement.lang==='en'?'Couldn’t load the times. Tap to try again':'לא הצלחנו לטעון את הזמנים. לחצו לנסות שוב';el.style.display='flex';}});}
 var bg=document.createElement('div');bg.id='sh-bg';var sh=document.createElement('div');sh.id='sh-sheet';
 document.body.appendChild(bg);document.body.appendChild(sh);
 function close(){bg.classList.remove('on');sh.classList.remove('on');}
-function pick(c){save(c);close();load(c);}
+var picked=false;function pick(c){save(c);close();picked=true;el.style.opacity=.45;load(c);}
 var h='<div class="sh-t">זמני שבת לפי עיר</div><button class="sh-c loc" data-loc="1">📍 לפי המיקום שלי</button>';
 C.forEach(function(g,gi){h+='<div class="sh-g">'+g[0]+'</div>';g[1].forEach(function(c,ci){h+='<button class="sh-c" data-g="'+gi+'" data-c="'+ci+'">'+c[0]+'</button>';});});
 sh.innerHTML=h;
@@ -1027,6 +1027,7 @@ sh.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
 bg.addEventListener('click',close);
 el.addEventListener('click',function(){bg.classList.add('on');sh.classList.add('on');});
 load(get());
+new MutationObserver(function(){load(get())}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }catch(e){}})();</script>
 
 
@@ -1362,6 +1363,7 @@ html[lang="en"] .mts-arr{transform:scaleX(-1)}
 </div>
 
 <script src="/mosh-guest.js"></script>
+<script src="/mosh-sheets.js"></script>
 <script src="mosheginzy-fix.js"></script>
 
   <!-- Language toggle -->

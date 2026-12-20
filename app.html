@@ -3,6 +3,7 @@
 <head>
 <script src="askmosh-migrate.js"></script>
 <script src="/mosh-guest.js"></script>
+<script src="/mosh-sheets.js"></script>
 <meta charset="UTF-8">
 <link rel="canonical" href="https://askmosh.com/app.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -1917,11 +1918,11 @@ function render(){if(!cur||!data)return;var T=TX[L()],d=data;
   el.innerHTML=html;el.style.display='flex';}
 function load(c){cur=c;var my=++reqId;
  var u='https://www.hebcal.com/shabbat?cfg=json&geo=pos&latitude='+c[1]+'&longitude='+c[2]+'&tzid='+encodeURIComponent(c[3])+'&M=on&lg=s&b='+c[4];
- fetch(u).then(function(r){return r.json()}).then(function(d){if(my!==reqId)return;data=d;render();}).catch(function(){});}
+ fetch(u).then(function(r){return r.json()}).then(function(d){if(my!==reqId)return;data=d;render();el.style.opacity='';}).catch(function(){if(my!==reqId)return;el.style.opacity='';if(picked){el.innerHTML=L()==='en'?'Couldn’t load the times. Tap to try again':'לא הצלחנו לטעון את הזמנים. לחצו לנסות שוב';el.style.display='flex';}});}
 var bg=document.createElement('div');bg.id='sh-bg';var sh=document.createElement('div');sh.id='sh-sheet';
 document.body.appendChild(bg);document.body.appendChild(sh);
 function close(){bg.classList.remove('on');sh.classList.remove('on');}
-function pick(c){save(c);close();load(c);}
+var picked=false;function pick(c){save(c);close();picked=true;el.style.opacity=.45;load(c);}
 function buildSheet(){var T=TX[L()];sh.style.direction=L()==='en'?'ltr':'rtl';sh.style.textAlign=L()==='en'?'left':'right';
  var h='<div class="sh-t">'+T.title+'</div><button class="sh-c loc" data-loc="1" style="text-align:inherit">'+T.loc+'</button>';
  C.forEach(function(g,gi){h+='<div class="sh-g">'+N(g[0])+'</div>';g[1].forEach(function(c,ci){h+='<button class="sh-c" style="text-align:inherit" data-g="'+gi+'" data-c="'+ci+'">'+N(c[0])+'</button>';});});
