@@ -1969,10 +1969,10 @@ function openMenu(){document.body.classList.add('dr-open')}function closeMenu(){
 <script>/* שורת פרשת השבוע בדף הבית: הפרשה של השבת הקרובה ראשונה, ואחריה הקודמות */
 (function(){function build(){var row=document.getElementById('pr-row');if(!row||!window.MG_PARASHOT)return;
 var en=(window.currentLang||document.documentElement.lang)==='en';var P=window.MG_PARASHOT.slice();
-var today=new Date();today.setHours(0,0,0,0);P=P.filter(function(p){return new Date(p.d+'T00:00:00')-today<8*864e5;});
+var today=new Date();today.setHours(0,0,0,0);P=P.filter(function(p){return (en?p.ve:p.v)&&new Date(p.d+'T00:00:00')-today<8*864e5;});
 P.sort(function(a,b){return a.d<b.d?1:-1;});
 row.setAttribute('dir',en?'ltr':'rtl');
-row.innerHTML=P.map(function(p){var v=en?(p.ve||p.v):(p.v||p.ve);var t=en?'Parashat '+p.en:'פרשת '+p.he;
+row.innerHTML=P.map(function(p){var v=en?p.ve:p.v;var t=en?'Parashat '+p.en:'פרשת '+p.he;
 return '<a class="bq-card" href="parasha/#p='+encodeURIComponent(p.en)+'"><div class="bq-img"><img src="https://i.ytimg.com/vi/'+v+'/hqdefault.jpg" alt="" loading="lazy"><span class="bq-play"><svg width="14" height="14" viewBox="0 0 24 24" fill="#1a1408"><path d="M7 4l14 8-14 8z"/></svg></span></div><span class="bq-t">'+t+'</span></a>';}).join('');}
 build();var o=window.setLang;if(typeof o==='function'){window.setLang=function(){var r=o.apply(this,arguments);try{build();}catch(e){}return r;};}})();
 </script>
